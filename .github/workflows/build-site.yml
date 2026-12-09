@@ -6,6 +6,10 @@ on:
       - 'web/skills-site.html'
       - 'web/build.sh'
       - 'index.html'
+      - 'skills-catalog.json'
+      - 'skills-catalog.metadata.json'
+      - 'docs/skills-catalog.json'
+      - 'docs/skills-catalog.metadata.json'
     branches: [master]
   workflow_dispatch:
 
@@ -46,6 +50,8 @@ jobs:
         run: |
           cp web/skills-site.html docs/index.html
           cp web/skills-site.min.html docs/index.min.html
+          cp skills-catalog.json docs/skills-catalog.json
+          cp skills-catalog.metadata.json docs/skills-catalog.metadata.json
           cp web/icon.svg docs/icon.svg 2>/dev/null || true
           cp web/manifest.json docs/manifest.json 2>/dev/null || true
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SuperDuperSkills — 3,572+ AI Agent Skills Catalog & WorldClass CLI</title>
-<meta name="description" content="Unified catalog of 3,572 deduplicated skills and WorldClass CLI for AI agents: Claude Code, Gemini CLI, Cursor, Codex. 20 categories, 27 Invariant Cores, Companion Web UI.">
+<title>SuperDuperSkills — 3,600+ AI Agent Skills Catalog & WorldClass CLI</title>
+<meta name="description" content="Unified catalog of 3,600+ deduplicated skills and WorldClass CLI for AI agents: Claude Code, Gemini CLI, Cursor, Codex. Runtime Core with 45 invariant skills and provider-neutral routing.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://superduperskills.vercel.app/">
 <link rel="alternate" type="text/html" href="https://superduperskills.vercel.app/qualifier.html" title="Qualify skills for a project">
@@ -12,8 +12,8 @@
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="SuperDuperSkills — 3,572+ AI Agent Skills Catalog & WorldClass CLI">
-<meta property="og:description" content="Unified catalog of 3,572 deduplicated skills for AI agents with v6.0.7 WorldClass CLI, Web Companion, and 27 Invariant Cores.">
+<meta property="og:title" content="SuperDuperSkills — 3,600+ AI Agent Skills Catalog & WorldClass CLI">
+<meta property="og:description" content="Unified catalog of 3,600+ deduplicated skills for AI agents with v6.1.0 WorldClass CLI, Runtime Core and 45 invariant skills.">
 <meta property="og:image" content="https://superduperskills.vercel.app/og-image.png">
 <meta property="og:url" content="https://superduperskills.vercel.app/">
 <meta property="og:site_name" content="SuperDuperSkills">
@@ -21,8 +21,8 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SuperDuperSkills — 3,572+ AI Agent Skills">
-<meta name="twitter:description" content="Unified catalog of 3,572 deduplicated skills for AI agents. 20 categories, 27 Invariant Cores, WorldClass CLI.">
+<meta name="twitter:title" content="SuperDuperSkills — 3,600+ AI Agent Skills">
+<meta name="twitter:description" content="Unified catalog of 3,600+ deduplicated skills for AI agents with Runtime Core, 26 catalog categories and 45 invariant skills.">
 <meta name="twitter:image" content="https://superduperskills.vercel.app/og-image.png">
 <meta name="twitter:site" content="@camilolealdev">
 <meta name="twitter:creator" content="@camilolealdev">
@@ -47,10 +47,10 @@
   "@type": "WebApplication",
   "name": "SuperDuperSkills",
   "url": "https://superduperskills.vercel.app/",
-  "description": "Unified catalog of 3,572 deduplicated skills for AI agents: Claude Code, Gemini CLI, Cursor, Codex.",
+  "description": "Unified catalog of 3,600+ deduplicated skills for AI agents: Claude Code, Gemini CLI, Cursor, Codex.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Cross-platform",
-  "softwareVersion": "6.0.7",
+  "softwareVersion": "6.1.0",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "author": { "@type": "Person", "name": "Camilo Leal", "url": "https://github.com/camilolealdev" },
   "publisher": { "@type": "Organization", "name": "Easy Marketing", "url": "https://easy-marketing.xyz" }
@@ -807,6 +807,176 @@ header {
 
 .iso-card.hidden-card { display: none; }
 
+/* Live skill directory */
+.skill-browser {
+  margin-top: var(--sp-8);
+  padding: var(--sp-6);
+  background: var(--surface);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+}
+.skill-browser-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+}
+.skill-browser-controls .search-input-wrap { margin: 0; }
+.skill-browser-facets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+.skill-facet { min-width: 0; }
+.skill-facet label {
+  display: block;
+  margin: 0 0 5px;
+  color: var(--ink-muted);
+  font: 0.62rem var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.skill-facet select,
+.skill-sort,
+.skill-clear {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 var(--sp-3);
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-glass);
+  border-radius: 6px;
+  font: 0.72rem var(--font-mono);
+}
+.skill-facet select:disabled { color: var(--ink-muted); cursor: not-allowed; opacity: 0.65; }
+.skill-browser-actions {
+  display: flex;
+  align-items: end;
+  gap: var(--sp-2);
+}
+.skill-clear { width: auto; cursor: pointer; white-space: nowrap; }
+.skill-clear:hover { border-color: var(--accent); color: var(--accent); }
+.skill-facet-note { margin: var(--sp-3) 0 0; color: var(--ink-muted); font-size: 0.7rem; }
+.skill-browser-controls select {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 var(--sp-3);
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-glass);
+  border-radius: 6px;
+  font: inherit;
+}
+.skill-browser-meta {
+  margin: var(--sp-3) 0;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+.skill-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: var(--sp-3);
+}
+.skill-entry {
+  min-width: 0;
+  padding: var(--sp-4);
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.skill-entry h3 { margin: 0 0 5px; font-size: 0.88rem; overflow-wrap: anywhere; }
+.skill-entry h3 a { color: var(--ink); text-decoration: none; }
+.skill-entry h3 a:hover { color: var(--accent); }
+.skill-entry-category {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.skill-entry-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.skill-entry-fact,
+.skill-detail-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 3px 6px;
+  color: var(--ink-muted);
+  background: rgba(255,255,255,0.035);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: 0.62rem var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.skill-entry p {
+  display: -webkit-box;
+  margin: 7px 0 0;
+  overflow: hidden;
+  color: var(--ink-muted);
+  font-size: 0.73rem;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+.skill-entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.skill-entry-actions a,
+.skill-entry-actions button,
+.skill-detail-actions button {
+  padding: 6px 9px;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--border-glass);
+  border-radius: 5px;
+  cursor: pointer;
+  font: 700 0.65rem var(--font-mono);
+  text-decoration: none;
+}
+.skill-entry-actions a:hover,
+.skill-entry-actions button:hover,
+.skill-detail-actions button:hover { border-color: var(--accent); background: rgba(0,229,160,0.08); }
+.skill-detail-content { max-width: 680px; max-height: 88vh; overflow: auto; }
+.skill-detail-kicker { margin: 0 0 6px; color: var(--accent); font: 0.68rem var(--font-mono); text-transform: uppercase; }
+.skill-detail-content h2 { margin: 0; overflow-wrap: anywhere; }
+.skill-detail-description { color: var(--ink-muted); line-height: 1.6; }
+.skill-detail-facts { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--sp-4) 0; }
+.skill-detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--sp-3); margin-top: var(--sp-4); }
+.skill-detail-block { min-width: 0; padding: var(--sp-3); background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 7px; }
+.skill-detail-block h3 { margin: 0 0 7px; color: var(--ink-muted); font: 0.64rem var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; }
+.skill-detail-block p { margin: 0; color: var(--ink); font-size: 0.76rem; line-height: 1.5; overflow-wrap: anywhere; }
+.skill-detail-command { display: block; padding: 10px; color: #a7f3d0; background: rgba(10,12,16,0.82); border-radius: 6px; font: 0.7rem/1.5 var(--font-mono); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.skill-detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--sp-4); }
+.skill-detail-actions .skill-detail-primary { background: rgba(0,229,160,0.1); }
+.skill-more {
+  display: block;
+  margin: var(--sp-4) auto 0;
+  padding: 9px 16px;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  cursor: pointer;
+  font: 700 0.75rem var(--font-mono);
+}
+.skill-more:hover { background: rgba(0,229,160,0.1); }
+@media (max-width: 680px) {
+  .skill-browser-controls { grid-template-columns: 1fr; }
+  .skill-browser { padding: var(--sp-4); }
+  .skill-browser-actions { align-items: stretch; }
+  .skill-browser-actions > * { flex: 1; }
+}
+
 /* Speech bubble tooltip */
 .speech-bubble {
   position: absolute;
@@ -1180,7 +1350,7 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
       </div>
       <div class="hud-status">
         <span class="hud-pulse" aria-hidden="true"></span>
-        <span>STATUS: 20 CORES MANDATORY</span>
+        <span>STATUS: 45 CORES MANDATORY</span>
       </div>
     </div>
 
@@ -1190,7 +1360,7 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
       <div class="onboarding-step active" data-step="0">
         <div class="hud-step-tag">01 // UNIVERSAL ARCHITECTURE</div>
         <h2>ONE CATALOG. <span class="accent-word">EVERY AGENT.</span></h2>
-        <p>3,572+ skills curados y deduplicados de más de 30 repositorios globales de vanguardia. Compatibilidad nativa e idéntica en todos tus agentes de IA.</p>
+        <p>3,600+ skills curados y deduplicados de más de 30 repositorios globales de vanguardia. Compatibilidad nativa e idéntica en todos tus agentes de IA.</p>
         <div class="hud-telemetry-box accent">
           <span class="box-title">▶ PROTOCOLO MULTI-AGENTE SOPORTADO</span>
           <div class="hud-grid-specs">
@@ -1205,8 +1375,8 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
       <!-- STEP 1 (MANDATORY CORE SKILLS CONFIRMATION) -->
       <div class="onboarding-step" data-step="1">
         <div class="hud-step-tag tag-mandatory">02 // MANDATORY KERNEL — 100% OBLIGATORIO</div>
-        <h2>20 INVARIANT CORES <span class="danger-word">OBLIGATORIAS</span></h2>
-        <p>Regla inquebrantable de arquitectura: Las 20 skills Core se instalan y ejecutan <b>SIEMPRE de forma obligatoria</b> en cualquier proyecto antes de codificar.</p>
+        <h2>45 INVARIANT CORES <span class="danger-word">OBLIGATORIAS</span></h2>
+        <p>Regla inquebrantable de arquitectura: Las 45 skills Core se instalan y ejecutan <b>SIEMPRE de forma obligatoria</b> en cualquier proyecto antes de codificar.</p>
         <div class="hud-telemetry-box mandatory">
           <span class="box-title">⚠️ DIRECTIVA VITAL: CORE INCONDICIONAL</span>
           Ningún agente tiene permitido escribir o modificar código sin tener activo el Kernel Invariante (Caveman, Ponytail, Spec-Kit, Claude-Mem, Strix, SpringBoot Security).
@@ -1273,9 +1443,9 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
   <div class="header-inner">
     <div class="brand">SuperDuper<span>Skills</span></div>
     <div class="header-stats">
-      <span><span class="num">3,572</span> skills</span>
-      <span><span class="num">20</span> categories</span>
-      <span><span class="num">27</span> cores</span>
+      <span><span class="num">3,600+</span> skills</span>
+      <span><span class="num">26</span> categories</span>
+      <span><span class="num">45</span> cores</span>
       <button class="header-link" id="btnTour" style="background:none; border:none; cursor:pointer; font:inherit; color:inherit; display:inline-flex; align-items:center; gap:4px;" aria-label="Open System Tour">⚡ Tour</button>
       <a class="header-link" href="/qualifier.html">🎯 Qualifier</a>
       <a class="header-link" href="https://github.com/camilolealdev/superduperskills" target="_blank" rel="noopener noreferrer">
@@ -1293,15 +1463,15 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
 <!-- HERO -->
 <section class="hero">
   <div style="display:inline-flex; align-items:center; gap:8px; padding:4px 12px; border-radius:20px; background:rgba(0,229,160,0.1); border:1px solid rgba(0,229,160,0.25); color:var(--accent); font-family:var(--font-mono); font-size:0.75rem; margin-bottom:1rem;">
-    <span>⚡ CLI v6.0.7 «WorldClass»</span> • <span>Companion Web UI (:4242)</span> • <span>Zero-Dependencies</span>
+    <span>⚡ CLI v6.1.0 «WorldClass»</span> • <span>Companion Web UI (:4242)</span> • <span>Zero-Dependencies</span>
   </div>
   <h1>The <span class="highlight">Complete</span> AI Skills Catalog</h1>
-  <p class="subtitle">3,572 deduplicated skills across 20 categories. One install for Claude Code, Gemini CLI, Cursor, Codex, and every major AI agent.</p>
+  <p class="subtitle">3,600+ deduplicated skills across 26 catalog categories. One install for Claude Code, Gemini CLI, Cursor, Codex, and every major AI agent.</p>
 </section>
 
 <!-- WORLD-CLASS CLI SHOWCASE -->
 <section class="iso-section reveal" aria-labelledby="cli-title">
-  <h2 class="iso-section-title" id="cli-title"><span class="dot" aria-hidden="true">●</span> SuperDuperSkills CLI v6.0.7</h2>
+  <h2 class="iso-section-title" id="cli-title"><span class="dot" aria-hidden="true">●</span> SuperDuperSkills CLI v6.1.0</h2>
   <p class="iso-section-sub">World-Class Ergonomics: Mouse navigation, Grounded Copilot, Token Budget, and Dependency Trees</p>
 
   <div class="iso-grid" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));">
@@ -1340,7 +1510,7 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
         <div class="speech-bubble" aria-hidden="true">ASCII Tree</div>
         <div class="iso-card-top"><span class="iso-card-icon" aria-hidden="true">🕸️</span><span class="iso-card-count" style="color:var(--comic-yellow)">sds graph</span></div>
         <h3>Governance Topology Graph</h3>
-        <p>Visual ASCII architecture tree showing the 27 Invariant Cores and active specialized skills layer.</p>
+        <p>Visual ASCII architecture tree showing the 45 Invariant Cores and active specialized skills layer.</p>
         <div class="iso-card-detail"><code>$ sds graph</code> or <code>$ sds auto-branch</code></div>
       </div>
     </div>
@@ -1350,7 +1520,7 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
         <div class="speech-bubble" aria-hidden="true">Grade A+ (98.5%)</div>
         <div class="iso-card-top"><span class="iso-card-icon" aria-hidden="true">🏆</span><span class="iso-card-count" style="color:var(--comic-red)">sds benchmark</span></div>
         <h3>Quality Benchmark Scorecard</h3>
-        <p>Structural audit validating YAML frontmatter, character weight, and token hygiene across the 3,572 vault skills.</p>
+        <p>Structural audit validating YAML frontmatter, character weight, and token hygiene across the 3,600+ vault skills.</p>
         <div class="iso-card-detail"><code>$ sds benchmark</code> or <code>$ sds doctor</code></div>
       </div>
     </div>
@@ -1370,7 +1540,7 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
 <!-- CATEGORIES -->
 <section class="iso-section reveal" aria-labelledby="cat-title">
   <h2 class="iso-section-title" id="cat-title"><span class="dot" aria-hidden="true">●</span> Categories</h2>
-  <p class="iso-section-sub">Unified multi-agent taxonomy · 3,572 skills across 20 domains</p>
+  <p class="iso-section-sub">Unified multi-agent taxonomy · 3,600+ skills across 26 catalog categories</p>
 
   <div class="search-bar">
     <div class="search-input-wrap">
@@ -1386,7 +1556,7 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
       <button class="filter-chip" data-filter="ai">AI</button>
     </div>
   </div>
-  <div class="search-count" id="searchCount" aria-live="polite"><span class="num">20</span> categories</div>
+  <div class="search-count" id="searchCount" aria-live="polite"><span class="num">20</span> overview groups</div>
 
   <div class="iso-grid" id="categoryGrid" role="list">
 
@@ -1692,10 +1862,38 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
   </div>
 </section>
 
+<!-- LIVE SKILL DIRECTORY -->
+<section class="iso-section reveal" aria-labelledby="directory-title" id="skill-directory">
+  <h2 class="iso-section-title" id="directory-title"><span class="dot" aria-hidden="true">●</span> Skill Directory</h2>
+  <p class="iso-section-sub">Browse every catalog entry by category, search term, or direct SKILL.md link.</p>
+  <div class="skill-browser">
+    <div class="skill-browser-controls">
+      <div class="search-input-wrap">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="search-input" id="skillSearch" type="search" placeholder="Search skill name or description..." aria-label="Search skills">
+      </div>
+      <select id="skillCategory" aria-label="Filter skills by category"><option value="all">All catalog categories</option></select>
+    </div>
+    <div class="skill-browser-facets" aria-label="Additional skill filters">
+      <div class="skill-facet"><label for="skillAgent">Agent</label><select id="skillAgent" data-facet="agents"><option value="all">Any agent</option></select></div>
+      <div class="skill-facet"><label for="skillProvider">Provider</label><select id="skillProvider" data-facet="providers"><option value="all">Any provider</option></select></div>
+      <div class="skill-facet"><label for="skillTrust">Trust</label><select id="skillTrust" data-facet="trust"><option value="all">Any trust level</option></select></div>
+      <div class="skill-facet"><label for="skillStatus">Status</label><select id="skillStatus" data-facet="status"><option value="all">Any status</option></select></div>
+      <div class="skill-facet"><label for="skillLicense">License</label><select id="skillLicense" data-facet="license"><option value="all">Any license</option></select></div>
+      <div class="skill-browser-actions"><select class="skill-sort" id="skillSort" aria-label="Sort skills"><option value="name">Sort: name</option><option value="category">Sort: category</option><option value="activity">Sort: activity</option></select><button class="skill-clear" id="skillClear" type="button">Clear</button></div>
+    </div>
+    <p class="skill-facet-note" id="skillFacetNote" hidden>Extended filters appear when the catalog includes agent, provider, trust, status, license, or activity metadata.</p>
+    <div class="skill-browser-meta" id="skillBrowserMeta" aria-live="polite">Loading catalog...</div>
+    <div class="skill-list" id="skillList" role="list" aria-live="polite"></div>
+    <button class="skill-more" id="skillMore" type="button" hidden>Load more skills</button>
+    <noscript>Enable JavaScript to browse the generated catalog. The full index is available in <code>skills-catalog.json</code>.</noscript>
+  </div>
+</section>
+
 <!-- CORE INVARIANT SUITE -->
 <section class="iso-section reveal" aria-labelledby="core-title">
   <h2 class="iso-section-title" id="core-title"><span class="dot" aria-hidden="true">●</span> Core Invariant Suite</h2>
-  <p class="iso-section-sub">The 27 mandatory governance & dynamic security skills every agent turn must invoke first</p>
+  <p class="iso-section-sub">The 45 mandatory governance, quality, security & runtime skills every agent turn must invoke first</p>
 
   <div class="iso-grid" style="grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));">
     <div class="iso-card reveal" data-color="green">
@@ -1704,6 +1902,46 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
         <div class="iso-card-top"><span class="iso-card-icon" aria-hidden="true">🪨</span><span class="iso-card-count" style="color:var(--accent)">CORE</span></div>
         <h3>caveman</h3>
         <p>Ultra-compressed communication. Zero precision loss.</p>
+      </div>
+    </div>
+    <div class="iso-card reveal" data-color="blue">
+      <div class="iso-card-face">
+        <div class="speech-bubble" aria-hidden="true">Skill Quality</div>
+        <div class="iso-card-top"><span class="iso-card-icon" aria-hidden="true">✅</span><span class="iso-card-count" style="color:var(--comic-blue)">CORE</span></div>
+        <h3>agent-skill-validator</h3>
+        <p>Validates Agent Skills format and quality before publication.</p>
+      </div>
+    </div>
+    <div class="iso-card reveal" data-color="red">
+      <div class="iso-card-face">
+        <div class="speech-bubble" aria-hidden="true">Supply Chain</div>
+        <div class="iso-card-top"><span class="iso-card-icon" aria-hidden="true">🔏</span><span class="iso-card-count" style="color:var(--comic-red)">CORE</span></div>
+        <h3>agent-supply-chain</h3>
+        <p>Audits integrity and provenance of external skills and dependencies.</p>
+      </div>
+    </div>
+    <div class="iso-card reveal" data-color="purple">
+      <div class="iso-card-face">
+        <div class="speech-bubble" aria-hidden="true">AI Regression</div>
+        <div class="iso-card-top"><span class="iso-card-icon" aria-hidden="true">🧪</span><span class="iso-card-count" style="color:var(--accent-alt)">CORE</span></div>
+        <h3>ai-regression-testing</h3>
+        <p>Prevents behavior regressions in AI-assisted workflows.</p>
+      </div>
+    </div>
+    <div class="iso-card reveal" data-color="green">
+      <div class="iso-card-face">
+        <div class="speech-bubble" aria-hidden="true">MCP Tools</div>
+        <div class="iso-card-top"><span class="iso-card-icon" aria-hidden="true">🔌</span><span class="iso-card-count" style="color:var(--accent)">CORE</span></div>
+        <h3>mcp-builder</h3>
+        <p>Designs safe, useful MCP servers and tool contracts.</p>
+      </div>
+    </div>
+    <div class="iso-card reveal" data-color="yellow">
+      <div class="iso-card-face">
+        <div class="speech-bubble" aria-hidden="true">Evidence</div>
+        <div class="iso-card-top"><span class="iso-card-icon" aria-hidden="true">🔎</span><span class="iso-card-count" style="color:var(--comic-yellow)">CORE</span></div>
+        <h3>verification-before-completion</h3>
+        <p>Requires observable evidence before claiming completion.</p>
       </div>
     </div>
     <div class="iso-card reveal" data-color="blue">
@@ -2056,6 +2294,23 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
   </div>
 </div>
 
+<div class="modal-backdrop skill-detail-backdrop" id="skillDetailModal" role="dialog" aria-modal="true" aria-labelledby="skillDetailTitle" aria-hidden="true">
+  <div class="modal-content skill-detail-content">
+    <button class="modal-close" id="skillDetailClose" aria-label="Close skill details">✕</button>
+    <p class="skill-detail-kicker" id="skillDetailKicker">Skill detail</p>
+    <h2 id="skillDetailTitle"></h2>
+    <p class="skill-detail-description" id="skillDetailDescription"></p>
+    <div class="skill-detail-facts" id="skillDetailFacts"></div>
+    <div class="skill-detail-block"><h3>Suggested installation</h3><code class="skill-detail-command" id="skillInstallCommand"></code></div>
+    <div class="skill-detail-actions">
+      <button class="skill-detail-primary" id="skillCopyInstall" type="button">Copy install command</button>
+      <button id="skillCopyLink" type="button">Copy share link</button>
+      <a id="skillSourceLink" href="#" target="_blank" rel="noopener noreferrer">Open SKILL.md ↗</a>
+    </div>
+    <div class="skill-detail-grid" id="skillDetailGrid"></div>
+  </div>
+</div>
+
 <footer>
   <p>SuperDuperSkills · Engineered with ⚡ by <a href="https://github.com/camilolealdev" target="_blank" rel="noopener noreferrer">Camilo Leal</a> & <a href="https://easy-marketing.xyz" target="_blank" rel="noopener noreferrer">Easy Marketing</a> · <a href="https://github.com/camilolealdev/superduperskills" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
 </footer>
@@ -2159,7 +2414,7 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
       card.classList.toggle('hidden-card', !ok);
       if (ok) n++;
     });
-    searchCount.innerHTML = '<span class="num">' + n + '</span> categor' + (n === 1 ? 'y' : 'ies');
+    searchCount.innerHTML = '<span class="num">' + n + '</span> overview group' + (n === 1 ? '' : 's');
   }
 
   searchInput.addEventListener('input', filterCards);
@@ -2169,6 +2424,260 @@ html[data-theme="light"] .theme-toggle .icon-sun { display: block; }
     activeFilter = c.dataset.filter;
     filterCards();
   }));
+
+  // ─── LIVE SKILL DIRECTORY ───
+  const skillSearch = document.getElementById('skillSearch');
+  const skillCategory = document.getElementById('skillCategory');
+  const skillFacetNote = document.getElementById('skillFacetNote');
+  const skillBrowserMeta = document.getElementById('skillBrowserMeta');
+  const skillList = document.getElementById('skillList');
+  const skillMore = document.getElementById('skillMore');
+  const skillClear = document.getElementById('skillClear');
+  const skillSort = document.getElementById('skillSort');
+  const skillFacets = {
+    agents: document.getElementById('skillAgent'), providers: document.getElementById('skillProvider'),
+    trust: document.getElementById('skillTrust'), status: document.getElementById('skillStatus'), license: document.getElementById('skillLicense')
+  };
+  const skillDetailModal = document.getElementById('skillDetailModal');
+  const skillDetailClose = document.getElementById('skillDetailClose');
+  const skillDetailTitle = document.getElementById('skillDetailTitle');
+  const skillDetailKicker = document.getElementById('skillDetailKicker');
+  const skillDetailDescription = document.getElementById('skillDetailDescription');
+  const skillDetailFacts = document.getElementById('skillDetailFacts');
+  const skillDetailGrid = document.getElementById('skillDetailGrid');
+  const skillInstallCommand = document.getElementById('skillInstallCommand');
+  const skillSourceLink = document.getElementById('skillSourceLink');
+  const skillCopyInstall = document.getElementById('skillCopyInstall');
+  const skillCopyLink = document.getElementById('skillCopyLink');
+  const SKILLS_PER_PAGE = 60;
+  let skillEntries = [];
+  let skillPage = 1;
+  let activeSkill = null;
+  const categoryLabels = {
+    INTEGRATIONS_AUTOMATION: 'Integrations & Automation', BACKEND_API: 'Development & Backend',
+    ENGINEERING_PRACTICES: 'Engineering Practices', DEVOPS_CLOUD: 'DevOps & Cloud',
+    AI_AGENTS: 'AI & Agents', DESIGN_UI: 'Design & UX', TESTING_QA: 'Testing & QA',
+    BUSINESS_STRATEGY: 'Business & Strategy', PROJECT_MANAGEMENT: 'Project Management',
+    MARKETING_GROWTH: 'Marketing & Growth', WRITING_CONTENT: 'Writing & Content',
+    SEO_CONTENT: 'SEO & Content', COMPLIANCE_LEGAL: 'Compliance & Legal',
+    VIDEO_ANIMATION: 'Video & Animation', PRODUCTIVITY_PEOPLE: 'Productivity & People',
+    SALES_COMMS: 'Sales & Comms', SECURITY_OWASP: 'Security & AppSec', DATA_ANALYTICS: 'Data & Analytics',
+    PERFORMANCE_OBSERVABILITY: 'Performance & Observability', MOBILE_DESKTOP: 'Mobile & Desktop',
+    CORE_INVARIANTS: 'Core Invariants', RUNTIME_CORE: 'Runtime Core', RUNTIME_PROVIDER: 'Runtime Provider',
+    RUNTIME_TOKEN: 'Runtime Token', RUNTIME_QUALITY: 'Runtime Quality', OTHER: 'Other'
+  };
+
+  function escapeHtml(value) {
+    return String(value || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  }
+
+  function categoryLabel(category) {
+    return categoryLabels[category] || String(category || 'Other').replace(/_/g, ' ');
+  }
+
+  function listValue(value) {
+    if (Array.isArray(value)) return value.flatMap(listValue).filter(Boolean);
+    if (value && typeof value === 'object') return Object.keys(value).filter(key => value[key]).concat(Object.values(value).flatMap(listValue));
+    return String(value || '').split(/[,|\n]/).map(value => value.trim()).filter(Boolean);
+  }
+
+  function firstValue(source, keys) {
+    for (const key of keys) if (source && source[key] !== undefined && source[key] !== null && source[key] !== '') return source[key];
+    return '';
+  }
+
+  function declarationValues(value) {
+    if (value && typeof value === 'object' && !Array.isArray(value) && Object.prototype.hasOwnProperty.call(value, 'declared')) return listValue(value.declared);
+    return listValue(value);
+  }
+
+  function scalarValue(value, keys) {
+    if (value && typeof value === 'object' && !Array.isArray(value)) return String(firstValue(value, keys || ['id', 'status', 'name']) || '');
+    return String(value || '');
+  }
+
+  function normalizeCatalog(payload, metadataPayload) {
+    const source = payload && payload.skills && typeof payload.skills === 'object' ? payload.skills : payload;
+    const metadataSource = metadataPayload && metadataPayload.skills && typeof metadataPayload.skills === 'object' ? metadataPayload.skills : {};
+    return Object.entries(source || {}).map(([name, value]) => {
+      const legacy = Array.isArray(value) ? { category: value[0], description: value[1] } : (value || {});
+      const data = Object.assign({}, legacy, metadataSource[name] || {});
+      const provenance = data.provenance || {};
+      const artifact = data.artifact || {};
+      const freshness = data.freshness || {};
+      const audit = data.audit || {};
+      const activity = firstValue(data, ['activity', 'updatedAt', 'lastUpdated', 'updated', 'lastActivity', 'date']) || firstValue(freshness, ['last_modified', 'source_last_updated']);
+      return {
+        name,
+        category: firstValue(data, ['category', 'group', 'type']) || 'OTHER',
+        description: firstValue(data, ['description', 'summary', 'desc']) || '',
+        agents: declarationValues(firstValue(data, ['agents', 'supportedAgents', 'compatibleAgents', 'agent'])),
+        providers: declarationValues(firstValue(data, ['providers', 'provider', 'models', 'model'])),
+        trust: scalarValue(firstValue(data, ['trust', 'confidence', 'verification', 'verified']) || firstValue(audit, ['security_status'])),
+        status: scalarValue(firstValue(data, ['status', 'lifecycle', 'state']) || firstValue(freshness, ['status']) || firstValue(audit, ['status'])),
+        license: scalarValue(firstValue(data, ['license', 'licence']), ['id', 'status']),
+        activity: String(activity || ''),
+        source: String(firstValue(data, ['source', 'repository', 'repo', 'url', 'github']) || firstValue(provenance, ['repository', 'source_ref']) || ''),
+        path: String(firstValue(data, ['path', 'skillPath', 'file']) || firstValue(artifact, ['path']) || firstValue(provenance, ['path']) || ''),
+        install: String(firstValue(data, ['install', 'installCommand', 'command']) || ''),
+        tags: listValue(firstValue(data, ['tags', 'keywords']))
+      };
+    }).sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  function sourceHref(item) {
+    if (/^https?:\/\//i.test(item.source)) return item.source;
+    return 'https://github.com/camilolealdev/superduperskills/blob/master/skills/' + encodeURIComponent(item.name) + '/SKILL.md';
+  }
+
+  function installCommand(item) {
+    return item.install || 'npx skills add camilolealdev/superduperskills --skill "' + item.name.replace(/"/g, '') + '"';
+  }
+
+  function facetValues(field) {
+    return [...new Set(skillEntries.flatMap(item => field === 'trust' || field === 'status' || field === 'license' ? (item[field] ? [item[field]] : []) : item[field]))].sort((a, b) => a.localeCompare(b));
+  }
+
+  function populateFacet(field) {
+    const select = skillFacets[field];
+    const values = facetValues(field);
+    select.replaceChildren(new Option(field === 'agents' ? 'Any agent' : field === 'providers' ? 'Any provider' : field === 'trust' ? 'Any trust level' : field === 'status' ? 'Any status' : 'Any license', 'all'));
+    values.forEach(value => select.appendChild(new Option(value, value)));
+    select.disabled = values.length === 0;
+    select.closest('.skill-facet').hidden = values.length === 0;
+    return values.length > 0;
+  }
+
+  function urlState() {
+    const params = new URLSearchParams(window.location.search);
+    return {
+      q: params.get('q') || '', category: params.get('category') || 'all', sort: params.get('sort') || 'name',
+      skill: params.get('skill') || '',
+      agents: params.get('agent') || 'all', providers: params.get('provider') || 'all', trust: params.get('trust') || 'all',
+      status: params.get('status') || 'all', license: params.get('license') || 'all'
+    };
+  }
+
+  function syncUrl(replace) {
+    const url = new URL(window.location.href);
+    const setOrDelete = (key, value, defaultValue) => value && value !== defaultValue ? url.searchParams.set(key, value) : url.searchParams.delete(key);
+    setOrDelete('q', skillSearch.value.trim(), ''); setOrDelete('category', skillCategory.value, 'all'); setOrDelete('sort', skillSort.value, 'name');
+    Object.entries(skillFacets).forEach(([field, select]) => setOrDelete(field === 'agents' ? 'agent' : field === 'providers' ? 'provider' : field, select.value, 'all'));
+    const path = url.pathname + (url.searchParams.toString() ? '?' + url.searchParams.toString() : '') + url.hash;
+    (replace ? history.replaceState : history.pushState).call(history, {}, '', path);
+  }
+
+  function applyUrlState() {
+    const state = urlState();
+    skillSearch.value = state.q; skillCategory.value = state.category; skillSort.value = ['name', 'category', 'activity'].includes(state.sort) ? state.sort : 'name';
+    Object.entries(skillFacets).forEach(([field, select]) => { if ([...select.options].some(option => option.value === state[field])) select.value = state[field]; });
+  }
+
+  function sortEntries(entries) {
+    const mode = skillSort.value;
+    return entries.sort((a, b) => mode === 'category' ? (categoryLabel(a.category) + a.name).localeCompare(categoryLabel(b.category) + b.name) : mode === 'activity' ? (b.activity || '').localeCompare(a.activity || '') || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));
+  }
+
+  function chips(item) {
+    const values = [item.trust, item.status, item.license, ...item.agents.slice(0, 2), ...item.providers.slice(0, 2)];
+    return values.filter(Boolean).map(value => '<span class="skill-entry-fact">' + escapeHtml(value) + '</span>').join('');
+  }
+
+  function renderSkillDirectory() {
+    const query = skillSearch.value.toLowerCase().trim();
+    const selectedCategory = skillCategory.value;
+    const filtered = sortEntries(skillEntries.filter(item => {
+      const haystack = (item.name + ' ' + item.description + ' ' + categoryLabel(item.category)).toLowerCase();
+      const matches = field => skillFacets[field].value === 'all' || (Array.isArray(item[field]) ? item[field].includes(skillFacets[field].value) : item[field] === skillFacets[field].value);
+      return (!query || haystack.includes(query)) && (selectedCategory === 'all' || item.category === selectedCategory) && ['agents', 'providers', 'trust', 'status', 'license'].every(matches);
+    }));
+    const visibleCount = Math.min(skillPage * SKILLS_PER_PAGE, filtered.length);
+    skillBrowserMeta.textContent = filtered.length.toLocaleString() + ' skills · ' + new Set(filtered.map(item => item.category)).size + ' categories';
+    skillList.innerHTML = filtered.slice(0, visibleCount).map(item => {
+      return '<article class="skill-entry" role="listitem">' +
+        '<div class="skill-entry-category">' + escapeHtml(categoryLabel(item.category)) + '</div>' +
+        '<h3><a href="' + escapeHtml(sourceHref(item)) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(item.name) + '</a></h3>' +
+        '<p>' + escapeHtml(item.description) + '</p>' +
+        '<div class="skill-entry-facts">' + chips(item) + '</div>' +
+        '<div class="skill-entry-actions"><a href="?skill=' + encodeURIComponent(item.name) + '#skill-directory" class="skill-detail-link" data-skill="' + escapeHtml(item.name) + '">Details & share</a></div>' +
+        '</article>';
+    }).join('');
+    skillMore.hidden = visibleCount >= filtered.length;
+    skillMore.textContent = 'Load more skills (' + Math.max(filtered.length - visibleCount, 0).toLocaleString() + ' remaining)';
+  }
+
+  function openSkillDetail(name, updateUrl) {
+    const item = skillEntries.find(entry => entry.name === name);
+    if (!item) return;
+    activeSkill = item;
+    skillDetailKicker.textContent = categoryLabel(item.category);
+    skillDetailTitle.textContent = item.name;
+    skillDetailDescription.textContent = item.description || 'No description supplied in this catalog.';
+    skillDetailFacts.innerHTML = chips(item) || '<span class="skill-detail-chip">Legacy catalog metadata</span>';
+    skillInstallCommand.textContent = installCommand(item);
+    skillSourceLink.href = sourceHref(item);
+    const blocks = [['Agents', item.agents.join(', ')], ['Providers', item.providers.join(', ')], ['Trust', item.trust], ['Status', item.status], ['License', item.license], ['Activity', item.activity], ['Path', item.path || 'skills/' + item.name + '/SKILL.md']];
+    skillDetailGrid.innerHTML = blocks.filter(block => block[1]).map(block => '<div class="skill-detail-block"><h3>' + escapeHtml(block[0]) + '</h3><p>' + escapeHtml(block[1]) + '</p></div>').join('');
+    skillDetailModal.classList.add('open'); skillDetailModal.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden';
+    if (updateUrl) { syncUrl(false); const url = new URL(window.location.href); url.searchParams.set('skill', item.name); history.pushState({}, '', url.pathname + '?' + url.searchParams.toString() + '#skill-directory'); }
+  }
+
+  function closeSkillDetail(updateUrl) {
+    skillDetailModal.classList.remove('open'); skillDetailModal.setAttribute('aria-hidden', 'true'); activeSkill = null; document.body.style.overflow = '';
+    if (updateUrl && new URLSearchParams(window.location.search).has('skill')) { const url = new URL(window.location.href); url.searchParams.delete('skill'); history.pushState({}, '', url.pathname + (url.searchParams.toString() ? '?' + url.searchParams.toString() : '') + '#skill-directory'); }
+  }
+
+  function loadSkillCatalog() {
+    const catalogRequest = fetch('skills-catalog.json', { cache: 'no-store' }).then(response => {
+      if (!response.ok) throw new Error('skills-catalog.json ' + response.status);
+      return response.json();
+    });
+    const metadataRequest = fetch('skills-catalog.metadata.json', { cache: 'no-store' }).then(response => {
+      if (!response.ok) return {};
+      return response.json();
+    }).catch(() => ({}));
+    Promise.all([catalogRequest, metadataRequest])
+      .then(([catalog, metadata]) => {
+        skillEntries = normalizeCatalog(catalog, metadata);
+        const counts = {};
+        skillEntries.forEach(item => { counts[item.category] = (counts[item.category] || 0) + 1; });
+        Object.keys(counts).sort((a, b) => categoryLabel(a).localeCompare(categoryLabel(b))).forEach(category => {
+          const option = document.createElement('option');
+          option.value = category;
+          option.textContent = categoryLabel(category) + ' (' + counts[category].toLocaleString() + ')';
+          skillCategory.appendChild(option);
+        });
+        const hasExtendedFacet = Object.keys(skillFacets).map(populateFacet).some(Boolean);
+        const hasActivity = skillEntries.some(item => item.activity);
+        skillSort.querySelector('option[value="activity"]').disabled = !hasActivity;
+        skillFacetNote.hidden = hasExtendedFacet || hasActivity;
+        applyUrlState();
+        renderSkillDirectory();
+        const requestedSkill = urlState().skill;
+        if (requestedSkill) openSkillDetail(requestedSkill, false);
+      })
+      .catch(error => {
+        skillBrowserMeta.textContent = 'Catalog unavailable. Run the generated catalog build or open skills-catalog.json directly.';
+        skillList.innerHTML = '<p class="skill-entry">Unable to load the catalog: ' + escapeHtml(error.message) + '</p>';
+        skillMore.hidden = true;
+      });
+  }
+
+  skillSearch.addEventListener('input', () => { skillPage = 1; renderSkillDirectory(); });
+  skillCategory.addEventListener('change', () => { skillPage = 1; syncUrl(true); renderSkillDirectory(); });
+  skillSort.addEventListener('change', () => { skillPage = 1; syncUrl(true); renderSkillDirectory(); });
+  Object.values(skillFacets).forEach(select => select.addEventListener('change', () => { skillPage = 1; syncUrl(true); renderSkillDirectory(); }));
+  skillSearch.addEventListener('change', () => syncUrl(true));
+  skillClear.addEventListener('click', () => { skillSearch.value = ''; skillCategory.value = 'all'; skillSort.value = 'name'; Object.values(skillFacets).forEach(select => { select.value = 'all'; }); skillPage = 1; syncUrl(true); renderSkillDirectory(); });
+  skillMore.addEventListener('click', () => { skillPage += 1; renderSkillDirectory(); });
+  skillList.addEventListener('click', event => { const link = event.target.closest('.skill-detail-link'); if (!link) return; event.preventDefault(); openSkillDetail(link.dataset.skill, true); });
+  skillDetailClose.addEventListener('click', () => closeSkillDetail(true));
+  skillDetailModal.addEventListener('click', event => { if (event.target === skillDetailModal) closeSkillDetail(true); });
+  skillCopyInstall.addEventListener('click', () => navigator.clipboard?.writeText(skillInstallCommand.textContent).then(() => { skillCopyInstall.textContent = 'Copied'; setTimeout(() => { skillCopyInstall.textContent = 'Copy install command'; }, 1200); }));
+  skillCopyLink.addEventListener('click', () => navigator.clipboard?.writeText(window.location.href).then(() => { skillCopyLink.textContent = 'Copied'; setTimeout(() => { skillCopyLink.textContent = 'Copy share link'; }, 1200); }));
+  addEventListener('popstate', () => { applyUrlState(); renderSkillDirectory(); const requestedSkill = urlState().skill; if (requestedSkill) openSkillDetail(requestedSkill, false); else if (activeSkill) closeSkillDetail(false); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && skillDetailModal.classList.contains('open')) closeSkillDetail(true); });
+  loadSkillCatalog();
 
   // ─── ANIMATED COUNTERS ───
   const counters = document.querySelectorAll('.iso-card-count[data-target]');

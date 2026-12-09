@@ -12,7 +12,7 @@ const fs = require('fs');
 const rootDir = path.resolve(__dirname, '..');
 const pythonScript = path.join(rootDir, 'scripts', 'superduper_cli.py');
 
-const VERSION = '6.0.7';
+const VERSION = '6.1.0';
 const CODENAME = 'WorldClass';
 
 // TrueColor / ANSI Styling
@@ -42,7 +42,7 @@ if (process.argv.includes('--help') && process.argv.length <= 3) {
   console.log(`
   ${C.CYAN}╭────────────────────────────────────────────────────────────────────────╮${C.RESET}
   ${C.CYAN}│${C.RESET}  ${C.CYAN}${C.BOLD}✦ SUPERDUPERSKILLS${C.RESET} ${C.SLATE_MUTED}v${VERSION}${C.RESET} ${C.GOLD}«${CODENAME}»${C.RESET}                       ${C.INDIGO}● Camilo Leal${C.RESET} ${C.CYAN}│${C.RESET}
-  ${C.BLUE}│${C.RESET}  ${C.SLATE_LIGHT}3,325+ AI Agent Skills Governance Suite · ${C.EMERALD}easy-marketing.xyz${C.RESET}  ${C.BLUE}│${C.RESET}
+  ${C.BLUE}│${C.RESET}  ${C.SLATE_LIGHT}3,600+ AI Agent Skills Governance Suite · ${C.EMERALD}easy-marketing.xyz${C.RESET}  ${C.BLUE}│${C.RESET}
   ${C.INDIGO}╰────────────────────────────────────────────────────────────────────────╯${C.RESET}
 
   ${C.BOLD}${C.CYAN}Usage:${C.RESET}
@@ -60,6 +60,7 @@ if (process.argv.includes('--help') && process.argv.length <= 3) {
     ${C.EMERALD}benchmark${C.RESET}   ${C.SLATE_LIGHT}Audit structural quality of vault skills with letter grade (A+)${C.RESET}
     ${C.EMERALD}update${C.RESET}      ${C.SLATE_LIGHT}Silent vault synchronization from remote GitHub master${C.RESET}
     ${C.EMERALD}eval${C.RESET}        ${C.SLATE_LIGHT}Run prompt through skill sandbox playground${C.RESET}
+    ${C.EMERALD}runtime${C.RESET}     ${C.SLATE_LIGHT}Build provider-neutral skill/model/context execution plan${C.RESET}
 
   ${C.BOLD}${C.GOLD}Core Commands:${C.RESET}
     ${C.CYAN}scan${C.RESET}        ${C.SLATE_LIGHT}Scan project stack & recommend curated skills${C.RESET}
@@ -69,7 +70,11 @@ if (process.argv.includes('--help') && process.argv.length <= 3) {
     ${C.CYAN}watch${C.RESET}       ${C.SLATE_LIGHT}Real-time workspace watcher for automatic skill triggers${C.RESET}
     ${C.CYAN}doctor${C.RESET}      ${C.SLATE_LIGHT}Run full health check & environment diagnostics${C.RESET}
     ${C.CYAN}list${C.RESET}        ${C.SLATE_LIGHT}List all active skills in project manifest${C.RESET}
-    ${C.CYAN}search${C.RESET}      ${C.SLATE_LIGHT}Search across 3,300+ skills in the local vault${C.RESET}
+    ${C.CYAN}search${C.RESET}      ${C.SLATE_LIGHT}Search across 3,600+ skills in the local vault${C.RESET}
+    ${C.CYAN}find${C.RESET}        ${C.SLATE_LIGHT}Discover skills by name, category, agent, or provider${C.RESET}
+    ${C.CYAN}add${C.RESET}         ${C.SLATE_LIGHT}Install a bundled skill to a project agent target with a lock hash${C.RESET}
+    ${C.CYAN}use${C.RESET}         ${C.SLATE_LIGHT}Print one skill as a ready-to-use prompt without installing${C.RESET}
+    ${C.CYAN}check${C.RESET}       ${C.SLATE_LIGHT}Detect missing or modified locked skill files${C.RESET}
     ${C.CYAN}preview${C.RESET}     ${C.SLATE_LIGHT}Inspect formatted SKILL.md and calculate token weight${C.RESET}
     ${C.CYAN}toggle${C.RESET}      ${C.SLATE_LIGHT}Toggle a specific skill ON or OFF${C.RESET}
     ${C.CYAN}sync${C.RESET}        ${C.SLATE_LIGHT}Sync manifest to Cursor Rules, Claude, OpenCode${C.RESET}

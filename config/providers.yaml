@@ -1,0 +1,299 @@
+schema_version: "1.1"
+kind: provider_capability_registry
+description: >-
+  Provider-neutral declarations for Runtime Core v1. Values are capability
+  declarations, not proof of live availability. Secrets are never stored here.
+
+registry_policy:
+  provider_entries_are_declarations: true
+  verify_before_use: true
+  unknown_capability_action: stop_or_choose_another_provider
+  secret_values_forbidden: true
+  fallback_requires_capability_match: true
+  fallback_preserves_residency: true
+  allowed_secret_reference_forms: [env_name, external_secret_ref]
+
+supported_adapters:
+  - openai-compatible
+  - anthropic-compatible
+  - google-genai-compatible
+  - custom-http
+  - local-process
+  - ollama
+  - vllm
+
+capability_vocabulary:
+  - text_input
+  - text_output
+  - context_tokens
+  - structured_output
+  - tool_calling
+  - streaming
+  - vision
+  - audio_input_or_output
+  - reasoning
+  - prompt_cache
+  - context_cache
+  - embeddings
+  - batch
+  - citations
+  - code_execution
+  - web_search
+  - languages
+  - residency
+
+providers:
+  - id: openai-compatible
+    vendor: openai-compatible
+    adapter: openai-compatible
+    enabled: true
+    endpoint:
+      base_url_env: OPENAI_BASE_URL
+      protocol: chat_completions_or_responses
+    auth:
+      mode: api_key_ref
+      api_key_env: OPENAI_API_KEY
+    residency: configured-by-user
+    capabilities:
+      text_input: "yes"
+      text_output: "yes"
+      context_tokens: unknown
+      structured_output: conditional
+      tool_calling: conditional
+      streaming: "yes"
+      vision: conditional
+      audio_input_or_output: conditional
+      reasoning: conditional
+      prompt_cache: conditional
+      context_cache: unknown
+      embeddings: conditional
+      batch: conditional
+      languages: [auto]
+      residency: configured-by-user
+    models:
+      - id: configured-by-user
+        capabilities: {}
+
+  - id: anthropic
+    vendor: anthropic
+    adapter: anthropic-compatible
+    enabled: true
+    endpoint:
+      base_url_env: ANTHROPIC_BASE_URL
+      protocol: messages
+    auth:
+      mode: api_key_ref
+      api_key_env: ANTHROPIC_API_KEY
+    residency: configured-by-user
+    capabilities:
+      text_input: "yes"
+      text_output: "yes"
+      context_tokens: unknown
+      structured_output: conditional
+      tool_calling: "yes"
+      streaming: "yes"
+      vision: conditional
+      audio_input_or_output: unknown
+      reasoning: conditional
+      prompt_cache: explicit
+      context_cache: unknown
+      languages: [auto]
+      residency: configured-by-user
+    models:
+      - id: configured-by-user
+        capabilities: {}
+
+  - id: gemini
+    vendor: google
+    adapter: google-genai-compatible
+    enabled: true
+    endpoint:
+      base_url_env: GEMINI_BASE_URL
+      protocol: google_genai
+    auth:
+      mode: api_key_ref
+      api_key_env: GEMINI_API_KEY
+    residency: configured-by-user
+    capabilities:
+      text_input: "yes"
+      text_output: "yes"
+      context_tokens: unknown
+      structured_output: "yes"
+      tool_calling: "yes"
+      streaming: "yes"
+      vision: "yes"
+      audio_input_or_output: conditional
+      reasoning: conditional
+      prompt_cache: explicit
+      context_cache: "yes"
+      embeddings: conditional
+      batch: conditional
+      languages: [auto]
+      residency: configured-by-user
+    models:
+      - id: configured-by-user
+        capabilities: {}
+
+  - id: deepseek
+    vendor: deepseek
+    adapter: openai-compatible
+    enabled: true
+    endpoint:
+      base_url_env: DEEPSEEK_BASE_URL
+      protocol: chat_completions_or_responses
+    auth:
+      mode: api_key_ref
+      api_key_env: DEEPSEEK_API_KEY
+    residency: configured-by-user
+    capabilities:
+      text_input: "yes"
+      text_output: "yes"
+      context_tokens: unknown
+      structured_output: "yes"
+      tool_calling: "yes"
+      streaming: "yes"
+      vision: conditional
+      audio_input_or_output: "no"
+      reasoning: "yes"
+      prompt_cache: implicit
+      context_cache: "yes"
+      languages: [auto]
+      residency: configured-by-user
+    models:
+      - id: configured-by-user
+        capabilities: {}
+      - id: deepseek-flash
+        capabilities:
+          vision: "yes"
+          context_tokens: 1000000
+      - id: deepseek-v4-pro
+        capabilities:
+          vision: "no"
+          context_tokens: 1000000
+
+  - id: qwen
+    vendor: qwen-dashscope
+    adapter: openai-compatible
+    enabled: true
+    endpoint:
+      base_url_env: DASHSCOPE_BASE_URL
+      protocol: dashscope_or_openai_compatible
+    auth:
+      mode: api_key_ref
+      api_key_env: DASHSCOPE_API_KEY
+    residency: configured-by-user
+    capabilities:
+      text_input: "yes"
+      text_output: "yes"
+      context_tokens: unknown
+      structured_output: "yes"
+      tool_calling: conditional
+      streaming: "yes"
+      vision: conditional
+      audio_input_or_output: conditional
+      reasoning: conditional
+      prompt_cache: conditional
+      context_cache: conditional
+      languages: [auto]
+      residency: configured-by-user
+    models:
+      - id: configured-by-user
+        capabilities: {}
+
+  - id: glm
+    vendor: zhipu
+    adapter: openai-compatible
+    enabled: true
+    endpoint:
+      base_url_env: ZHIPU_BASE_URL
+      protocol: chat_completions
+    auth:
+      mode: api_key_ref
+      api_key_env: ZHIPU_API_KEY
+    residency: configured-by-user
+    capabilities:
+      text_input: "yes"
+      text_output: "yes"
+      context_tokens: unknown
+      structured_output: conditional
+      tool_calling: conditional
+      streaming: "yes"
+      vision: conditional
+      audio_input_or_output: conditional
+      reasoning: conditional
+      prompt_cache: unknown
+      context_cache: unknown
+      languages: [auto]
+      residency: configured-by-user
+    models:
+      - id: configured-by-user
+        capabilities: {}
+
+  - id: mistral
+    vendor: mistral
+    adapter: openai-compatible
+    enabled: true
+    endpoint:
+      base_url_env: MISTRAL_BASE_URL
+      protocol: chat_completions_or_responses
+    auth:
+      mode: api_key_ref
+      api_key_env: MISTRAL_API_KEY
+    residency: configured-by-user
+    capabilities:
+      text_input: "yes"
+      text_output: "yes"
+      context_tokens: unknown
+      structured_output: "yes"
+      tool_calling: "yes"
+      streaming: "yes"
+      vision: conditional
+      audio_input_or_output: conditional
+      reasoning: conditional
+      prompt_cache: conditional
+      context_cache: unknown
+      embeddings: conditional
+      batch: conditional
+      languages: [auto]
+      residency: configured-by-user
+    models:
+      - id: configured-by-user
+        capabilities: {}
+
+  - id: local
+    vendor: ollama-vllm
+    adapter: local-process
+    enabled: true
+    endpoint:
+      base_url_env: LOCAL_LLM_BASE_URL
+      protocol: openai_compatible_or_native
+      allow_remote_network: false
+      max_concurrency: unknown
+    auth:
+      mode: none
+    residency: local
+    capabilities:
+      text_input: "yes"
+      text_output: "yes"
+      context_tokens: unknown
+      structured_output: conditional
+      tool_calling: conditional
+      streaming: "yes"
+      vision: conditional
+      audio_input_or_output: conditional
+      reasoning: conditional
+      prompt_cache: conditional
+      context_cache: conditional
+      embeddings: conditional
+      batch: conditional
+      local: "yes"
+      private: "yes"
+      languages: [model-dependent]
+      residency: local
+    models:
+      - id: ollama/configured-by-user
+        adapter: ollama
+        capabilities: {}
+      - id: vllm/configured-by-user
+        adapter: vllm
+        capabilities: {}

@@ -103,6 +103,20 @@ GITHUB_URLS = {
     # === Hainrixz deployment skills ===
     'all-deploy': 'https://github.com/Hainrixz/all-deploy',
     'publish-website': 'https://github.com/Hainrixz/all-deploy',
+    # === 2026 portal audit: original local wrappers, linked to the public signal source ===
+    'agent-evaluation': 'https://github.com/seb1n/awesome-ai-agent-skills',
+    'agent-observability': 'https://github.com/thirtysix/awesome-agent-skills',
+    'agent-incident-review': 'https://github.com/basitalisandhu/agent-security-skills',
+    'skill-security-review': 'https://github.com/garymike/skills',
+    'mcp-security-review': 'https://github.com/basitalisandhu/agent-security-skills',
+    'agent-threat-model': 'https://github.com/basitalisandhu/agent-security-skills',
+    'pairwise-test-generation': 'https://github.com/omkamal/pypict-skill',
+    'api-contract-fuzzing': 'https://github.com/testmu-ai/api-skill',
+    'release-readiness': 'https://github.com/anthropics/skills',
+    'repo-forensics': 'https://github.com/thirtysix/awesome-agent-skills',
+    'claims-audit': 'https://github.com/khasky/awesome-agent-skills',
+    'dependency-risk-audit': 'https://github.com/thirtysix/awesome-agent-skills',
+    'marketplace-readiness': 'https://github.com/skillmds/skillmd',
 }
 
 # Load skill-lock.json for agents GitHub URLs

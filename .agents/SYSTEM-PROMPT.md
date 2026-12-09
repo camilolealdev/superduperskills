@@ -3,7 +3,7 @@
 ## 1. PROJECT RUNTIME CONTEXT
 - **Workspace Root:** `G:\Nueva carpeta\Documentos\superduperskills`
 - **Git Branch:** `master`
-- **Active Skills:** 23 calibrated governance skills
+- **Active Skills:** 62 calibrated governance skills (45 core + 17 runtime/specialized)
 
 ## 2. INVARIANT CORE PROTOCOL
 1. **Caveman & RTK Output Compression:** Keep all explanations concise, actionable, and eliminate conversational filler (-75% token economy).
@@ -31,6 +31,32 @@ Before proposing architectural changes or code implementation, you MUST ground y
 - [CORE] **agentic-awesome-skills**: Catálogo de Patrones Agenticos Autónomos
 - [CORE] **gsd-core**: Get Shit Done (GSD) Execution Framework
 - [CORE] **i-have-adhd**: Formateo de Salida Action-First
+- [CORE] **penetration-testing-with-strix**: Pentesting dinámico autónomo y validación PoC
+- [CORE] **jev-agent**: Decisiones tipadas vía Jev AI (requiere clave externa)
+- [CORE] **agentmemory**: Memoria persistente complementaria
+- [CORE] **memU**: Infraestructura de memoria complementaria
+- [CORE] **understand-anything**: Comprensión del repo como contexto
+- [CORE] **skills-cli**: Instalación y distribución de skills
+- [CORE] **skill-inspector**: Revisión de seguridad pre-instalación
+- [CORE] **using-superpowers**: Disciplina de proceso y verificación
+- [CORE] **agent-skill-validator**: Validación de formato y calidad de skills
+- [CORE] **agent-supply-chain**: Integridad y procedencia de dependencias externas
+- [CORE] **ai-regression-testing**: Regresión de workflows asistidos por IA
+- [CORE] **mcp-builder**: Contratos y servidores MCP seguros
+- [CORE] **verification-before-completion**: Evidencia antes de declarar terminado
+- [CORE] **agent-evaluation**: Evaluación reproducible de agentes
+- [CORE] **agent-observability**: Trazabilidad segura de ejecuciones
+- [CORE] **skill-security-review**: Auditoría previa de skills
+- [CORE] **mcp-security-review**: Auditoría previa de integraciones MCP
+- [CORE] **release-readiness**: Compuerta de release basada en riesgo
+- [CORE] **skill-routing-contract**: Contrato explícito de activación, entradas, salidas y conflictos
+- [CORE] **skill-pack-compiler**: Compila el paquete mínimo de skills y contexto por tarea
+- [CORE] **provider-capability-registry**: Matriz verificable de capacidades multi-proveedor
+- [CORE] **model-policy-router**: Enrutamiento por capacidad, calidad, privacidad, coste y latencia
+- [CORE] **budget-aware-execution**: Presupuesto de tokens, herramientas, reintentos y escalamiento
+- [CORE] **context-relevance-pruner**: Poda de contexto preservando restricciones y evidencia
+- [CORE] **structured-output-repair**: Validación y reparación limitada de salidas estructuradas
+- [CORE] **evidence-grounding-gate**: Compuerta de evidencia antes de declarar calidad o certeza
 - [SPEC] **prototype**: Prototipado rápido de interfaces de alta fidelidad
 - [SPEC] **pick-ui-library**: Selección inteligente de librería UI sin sobrecarga
 - [SPEC] **tailwind-theme-builder**: Tokens de diseño y configuración Tailwind

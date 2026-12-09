@@ -1,6 +1,6 @@
 ---
 name: performance-testing
-description: "Profiles application performance under load using k6, Artillery, or JMeter to measure latency, throughput, and error rates. Use when planning load tests, stress tests, soak tests, benchmarking APIs, or identifying performance bottlenecks."
+description: "Use Grafana k6 to simulate concurrent website/API visitors, measure latency, throughput and errors, and gate releases before launch. Also applies to load, stress, spike, soak and browser-performance tests."
 category: specialized-testing
 priority: high
 tokenEstimate: 1100
@@ -42,6 +42,74 @@ When testing performance or planning load tests:
 </default_to_action>
 
 ## Quick Reference Card
+
+## Grafana k6: simulated concurrent visits
+
+Use k6 as the default tool when the user asks to simulate simultaneous visitors or validate a web launch. Prefer protocol-level HTTP tests for capacity and API behavior; use `k6/browser` only when browser rendering, Web Vitals or real interaction timing is part of the question.
+
+### Safe workflow
+
+1. Confirm the target is local, preview or staging. Never load-test a third-party or production system without explicit authorization and an agreed limit.
+2. Define the expected concurrent visitors, journey mix, duration, ramp-up, SLOs and abort conditions. Do not equate VUs with unique humans unless the scenario and think time support that interpretation.
+3. Start with a smoke run, then ramp gradually. Keep the first run small enough to validate URLs, authentication, test data and rate limits.
+4. Monitor the server while k6 runs: CPU, memory, event-loop saturation, database pool, cache, queue depth, network and logs.
+5. Treat thresholds as the release gate. `check()` records assertions; thresholds determine whether k6 exits successfully.
+6. Save the summary and compare p95/p99, throughput and error rate with the baseline before changing infrastructure.
+
+### Concurrent visitor template
+
+```javascript
+import http from 'k6/http';
+import { check, sleep } from 'k6';
+
+const BASE_URL = __ENV.BASE_URL || 'http://localhost:3000';
+
+export const options = {
+  scenarios: {
+    visitors: {
+      executor: 'ramping-vus',
+      startVUs: 0,
+      stages: [
+        { duration: '30s', target: 10 },
+        { duration: '2m', target: 10 },
+        { duration: '30s', target: 0 },
+      ],
+      gracefulRampDown: '10s',
+    },
+  },
+  thresholds: {
+    http_req_failed: [{ threshold: 'rate<0.01', abortOnFail: true, delayAbortEval: '30s' }],
+    http_req_duration: ['p(95)<800', 'p(99)<1500'],
+    checks: ['rate>0.99'],
+  },
+};
+
+export default function () {
+  const response = http.get(`${BASE_URL}/`, { tags: { journey: 'landing' } });
+  check(response, { 'landing returns 2xx': (r) => r.status >= 200 && r.status < 300 });
+  sleep(Math.random() * 3 + 1); // model user think time; avoid an artificial request storm
+}
+```
+
+Run locally with:
+
+```bash
+k6 run -e BASE_URL=https://preview.example.com load-test.js
+```
+
+For several journeys, use separate k6 `scenarios` with distinct executors and tags (for example `browse`, `search` and `checkout`) so each workload and threshold can be analyzed independently. Grafana documents scenarios for parallel or staged workloads and thresholds for percentile/error gates.
+
+### Browser-level website validation
+
+Use `k6/browser` when the test must measure browser behavior, page interaction or Web Vitals. It requires a Chromium-based browser and a browser scenario with `type: 'chromium'`; keep browser tests separate from the high-volume protocol test unless the purpose is explicitly mixed-mode validation.
+
+### Official references
+
+- [Grafana k6 overview](https://grafana.com/docs/k6/latest/)
+- [k6 scenarios](https://grafana.com/docs/k6/latest/using-k6/scenarios/)
+- [k6 thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/)
+- [k6 browser testing](https://grafana.com/docs/k6/latest/using-k6-browser/)
+- [Installing k6](https://grafana.com/docs/k6/latest/set-up/install-k6/)
 
 ### When to Use
 - Before major releases

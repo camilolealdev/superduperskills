@@ -1,6 +1,6 @@
 # Suite Core de Invocación Obligatoria para Agentes IA
 
-> Documentación de arquitectura, aplicabilidad y reglas de ejecución para los **13 Pilares Fundamentales** (27 skills core) de desarrollo agéntico en `superduperskills`.
+> Documentación de arquitectura, aplicabilidad y reglas de ejecución para la suite de **45 skills core** de desarrollo agéntico en `superduperskills`.
 
 ---
 
@@ -12,7 +12,7 @@ Antes de construir o modificar cualquier módulo en un proyecto, el agente debe 
 
 ---
 
-## 2. Los Pilares de Ejecución (27 skills core)
+## 2. Los Pilares de Ejecución (45 skills core)
 
 ```mermaid
 flowchart TD
@@ -97,6 +97,52 @@ flowchart TD
 
 ### Pillar 13: `superpowers` (Disciplina de Proceso, n.º 27)
 - [obra/superpowers](https://github.com/obra/superpowers): brainstorming, debugging sistemático y verificación antes de dar algo por terminado. Incluido: `using-superpowers` y `obra-superpowers-*`.
+
+### Pillar 14: Calidad y procedencia de skills (n.º 28-29)
+- `agent-skill-validator`: valida frontmatter, nombres, descripciones y estructura antes de publicar una skill.
+- `agent-supply-chain`: verifica hashes, procedencia y dependencias de paquetes de agentes antes de instalarlos.
+
+### Pillar 15: Evaluación y herramientas de agentes (n.º 30-31)
+- `ai-regression-testing`: mantiene pruebas de regresión para cambios de comportamiento en workflows asistidos por IA.
+- `mcp-builder`: diseña servidores MCP con herramientas acotadas, contratos claros y validación de entradas.
+
+### Pillar 16: Evidencia de finalización (n.º 32)
+- `verification-before-completion`: exige comandos, tests o artefactos observables antes de afirmar que una tarea está terminada.
+
+### Pillar 17: Evaluación y observabilidad (n.º 33-34)
+- `agent-evaluation`: convierte calidad, seguridad, coste, latencia y regresiones en evaluaciones reproducibles con casos que puedan fallar.
+- `agent-observability`: traza turnos, herramientas, aprobaciones, coste y resultados con redacción y retención mínima.
+
+### Pillar 18: Seguridad de extensiones y entrega (n.º 35-37)
+- `skill-security-review`: inspecciona instrucciones, scripts, permisos, red, secretos y procedencia antes de instalar o publicar una skill.
+- `mcp-security-review`: revisa contratos MCP, permisos, transporte, validación, SSRF, autorización y compuertas de aprobación.
+- `release-readiness`: exige evidencia de tests, seguridad, migraciones, observabilidad, rollback, documentación y responsables antes de liberar.
+
+Estas cinco skills no sustituyen `agentshield`, `skill-inspector`, `agent-supply-chain`, `mcp-builder` ni `verification-before-completion`: cierran el ciclo entre diseño, inspección, ejecución, medición y entrega.
+
+### Pillar 19: Runtime Core multi-modelo (n.º 38-45)
+
+Estas ocho skills convierten el catálogo en una capa de ejecución provider-neutral:
+
+- `skill-routing-contract`: define activación, entradas, salidas, conflictos y condiciones de parada.
+- `skill-pack-compiler`: carga únicamente el paquete mínimo de skills y referencias para cada tarea.
+- `provider-capability-registry`: mantiene capacidades, límites, residencia, caché y fuentes verificables.
+- `model-policy-router`: elige ruta por capacidad, calidad, privacidad, coste y latencia, nunca por país aislado.
+- `budget-aware-execution`: asigna presupuesto de tokens, herramientas, reintentos y escalamiento.
+- `context-relevance-pruner`: poda contexto preservando requisitos, restricciones, evidencia y decisiones.
+- `structured-output-repair`: valida y repara JSON, YAML, código y contratos con reintentos limitados.
+- `evidence-grounding-gate`: impide declarar éxito o certeza sin pruebas observables suficientes.
+
+El resto de la capa Runtime Core es bajo demanda: `config-profile-manager`,
+`provider-adapter-normalizer`, `model-fallback-cascade`,
+`provider-health-monitor`, `local-model-fallback`, `prefix-cache-optimizer`,
+`semantic-cache-policy`, `tool-call-minimizer`, `multilingual-equivalence`,
+`cost-quality-benchmark` y `trace-replay-regression`.
+
+La entrada operativa es `python scripts/runtime_core.py plan "..." --profile
+balanced`. Devuelve selección explicable, proveedor candidato, presupuesto,
+compuertas, política de caché y contexto listo para que un adaptador ejecute la
+petición. No guarda secretos ni realiza llamadas remotas por sí mismo.
 
 #### Repos relacionados (revisados el 2026-10-14, no incluidos en `skills/`)
 

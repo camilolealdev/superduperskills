@@ -6,8 +6,26 @@
 
 > **Nota de vigencia:** esta taxonomía se curó a mano sobre una foto de **402** skills y
 > referencia rutas de una máquina anterior (p. ej. `Documents/.opencode/skills/`). El repo
-> ahora bundlea **1366** skills — usa [`SKILLS-INDEX.md`](SKILLS-INDEX.md) (auto-regenerado por
+> ahora bundlea **3,600+** skills — usa [`SKILLS-INDEX.md`](SKILLS-INDEX.md) (auto-regenerado por
 > `build_index.py`) como fuente de verdad actual para conteo, rutas y GitHub de origen.
+
+## 0. Incorporación 2026 — Portal Radar
+
+Las 15 skills nuevas son wrappers locales originales, inspirados por señales de GitHub, skills.sh, repos oficiales y Product Hunt. Sus instrucciones viven en `skills/<name>/SKILL.md`.
+
+| Área | Skills nuevas |
+|---|---|
+| AI_AGENTS | `agent-evaluation`, `agent-observability`, `agent-incident-review` |
+| SECURITY_OWASP | `skill-security-review`, `mcp-security-review`, `agent-threat-model` |
+| TESTING_QA | `pairwise-test-generation`, `api-contract-fuzzing`, `release-readiness` |
+| ENGINEERING_PRACTICES | `repo-forensics`, `claims-audit`, `dependency-risk-audit` |
+| MARKETING_GROWTH | `launch-experiment`, `competitor-signal-audit`, `marketplace-readiness` |
+| RUNTIME_CORE | `skill-routing-contract`, `skill-pack-compiler`, `provider-capability-registry`, `model-policy-router`, `budget-aware-execution`, `context-relevance-pruner`, `structured-output-repair`, `evidence-grounding-gate` |
+| RUNTIME_PROVIDER | `config-profile-manager`, `provider-adapter-normalizer`, `model-fallback-cascade`, `provider-health-monitor`, `local-model-fallback` |
+| RUNTIME_TOKEN | `prefix-cache-optimizer`, `semantic-cache-policy`, `tool-call-minimizer` |
+| RUNTIME_QUALITY | `multilingual-equivalence`, `cost-quality-benchmark`, `trace-replay-regression` |
+
+El core sube de 37 a 45 con el Runtime Core provider-neutral: `skill-routing-contract`, `skill-pack-compiler`, `provider-capability-registry`, `model-policy-router`, `budget-aware-execution`, `context-relevance-pruner`, `structured-output-repair` y `evidence-grounding-gate`. Las skills operativas bajo demanda son `config-profile-manager`, `provider-adapter-normalizer`, `model-fallback-cascade`, `provider-health-monitor`, `local-model-fallback`, `prefix-cache-optimizer`, `semantic-cache-policy`, `tool-call-minimizer`, `multilingual-equivalence`, `cost-quality-benchmark` y `trace-replay-regression`. Ver la [auditoría de portales](docs/SKILL-PORTAL-AUDIT-2026.md) y [Runtime Core v1](docs/RUNTIME-CORE-V1.md) para procedencia y criterios.
 
 ---
 

@@ -64,7 +64,32 @@ CORE_SUITE = [
     {"name": "agentic-awesome-skills", "reason": "Catálogo de Patrones Agenticos Autónomos"},
     {"name": "gsd-core", "reason": "Get Shit Done (GSD) Execution Framework"},
     {"name": "i-have-adhd", "reason": "Formateo de Salida Amigable ADHD (Acciones Primero)"},
-    {"name": "penetration-testing-with-strix", "reason": "Pentesting Dinámico Autónomo & PoC Exploits"}
+    {"name": "penetration-testing-with-strix", "reason": "Pentesting Dinámico Autónomo & PoC Exploits"},
+    {"name": "jev-agent", "reason": "Decisiones Tipadas vía Jev AI"},
+    {"name": "agentmemory", "reason": "Memoria Persistente de Agente"},
+    {"name": "memU", "reason": "Infraestructura de Memoria"},
+    {"name": "understand-anything", "reason": "Comprensión del Repo como Contexto"},
+    {"name": "skills-cli", "reason": "Instalación y Distribución de Skills"},
+    {"name": "skill-inspector", "reason": "Revisión de Seguridad de Skills Pre-Instalación"},
+    {"name": "using-superpowers", "reason": "Disciplina de Proceso y Verificación"},
+    {"name": "agent-skill-validator", "reason": "Validación de formato y calidad de skills"},
+    {"name": "agent-supply-chain", "reason": "Integridad y procedencia de dependencias externas"},
+    {"name": "ai-regression-testing", "reason": "Regresión de workflows asistidos por IA"},
+    {"name": "mcp-builder", "reason": "Contratos y servidores MCP seguros"},
+    {"name": "verification-before-completion", "reason": "Evidencia verificable antes de terminar"},
+    {"name": "agent-evaluation", "reason": "Evaluación reproducible de agentes"},
+    {"name": "agent-observability", "reason": "Trazabilidad segura de ejecuciones"},
+    {"name": "skill-security-review", "reason": "Auditoría previa de skills"},
+    {"name": "mcp-security-review", "reason": "Auditoría previa de integraciones MCP"},
+    {"name": "release-readiness", "reason": "Compuerta de release basada en riesgo"},
+    {"name": "skill-routing-contract", "reason": "Contrato explícito de activación, entradas, salidas y conflictos"},
+    {"name": "skill-pack-compiler", "reason": "Compila el paquete mínimo de skills y contexto por tarea"},
+    {"name": "provider-capability-registry", "reason": "Matriz verificable de capacidades multi-proveedor"},
+    {"name": "model-policy-router", "reason": "Enrutamiento por capacidad, calidad, privacidad, coste y latencia"},
+    {"name": "budget-aware-execution", "reason": "Presupuesto de tokens, herramientas, coste y escalamiento"},
+    {"name": "context-relevance-pruner", "reason": "Poda de contexto preservando restricciones y evidencia"},
+    {"name": "structured-output-repair", "reason": "Validación y reparación limitada de salidas estructuradas"},
+    {"name": "evidence-grounding-gate", "reason": "Compuerta de evidencia antes de declarar calidad o certeza"}
 ]
 
 def render_box(title: str, lines: list, width: int = 72) -> str:

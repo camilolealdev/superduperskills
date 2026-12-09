@@ -1,0 +1,158 @@
+schema_version: "1.0"
+kind: runtime_policies
+description: >-
+  Hard, provider-neutral controls for Runtime Core v1. Profiles may tighten
+  these controls but may not silently weaken them.
+
+policy_precedence:
+  order: [profile, task_overrides]
+  hard_constraints_win: true
+  unknown_values_are_conservative: true
+
+budgets:
+  hard_max_input_tokens: 32000
+  hard_max_output_tokens: 8000
+  hard_max_total_tokens: 40000
+  hard_max_tool_calls: 12
+  hard_max_retries: 3
+  hard_max_context_topics: 12
+  compiler:
+    hard_max_selected_skills: 8
+    default_max_selected_skills: 5
+    max_candidate_expansion_passes: 1
+    max_conflict_resolution_passes: 1
+
+routing:
+  required_capabilities_for_task_types:
+    structured_output: [structured_output]
+    tool_work: [tool_calling]
+    image_work: [vision]
+    audio_work: [audio_input_or_output]
+  unknown_capability_action: stop
+  provider_fallback:
+    enabled: true
+    only_if_capabilities_match: true
+    preserve_privacy_boundary: true
+    preserve_residency_boundary: true
+  do_not_route_by:
+    - provider_country
+    - popularity_only
+    - price_only
+  model_policy_router:
+    weights:
+      quality: 0.40
+      capability_fit: 0.25
+      latency: 0.15
+      cost: 0.10
+      reliability: 0.10
+    require_verified_capabilities: true
+    require_privacy_evidence: true
+    require_known_cost: false
+    require_known_latency: false
+    sensitive_data_remote: deny
+  fallback_cascade:
+    max_attempts_per_candidate: 2
+    max_total_attempts: 4
+    retryable_errors: [timeout, transport, rate_limit, transient_5xx, unavailable, overloaded]
+    ambiguous_errors: [unknown_outcome, timeout_after_acceptance, disconnect_after_tool_call]
+    backoff:
+      base_ms: 250
+      max_ms: 5000
+    circuit_breaker:
+      failure_threshold: 5
+      cooldown_seconds: 30
+      probe_limit: 1
+
+context:
+  prune_irrelevant: true
+  preserve_sections:
+    - user_requirements
+    - hard_constraints
+    - safety_and_authorization
+    - evidence
+    - decisions
+    - failed_attempts_when_relevant
+  drop_sections_only_when:
+    - not_required_by_contract
+    - not_needed_for_validation
+    - not_needed_for_reproducibility
+  maximum_unvalidated_compression_ratio: 0.75
+
+caching:
+  semantic_cache:
+    enabled_by_profile: true
+    require_normalized_task_hash: true
+    require_policy_hash: true
+    require_provider_capability_match: true
+    never_cache_if_sensitive: true
+    never_cache_if_side_effectful: true
+  prefix_cache:
+    enabled_by_profile: true
+    stable_prefix_required: true
+    secrets_in_prefix_forbidden: true
+  default_ttl_seconds: 1800
+
+privacy:
+  redact_before_remote_call: true
+  forbidden_persisted_values:
+    - api_keys
+    - access_tokens
+    - passwords
+    - private_keys
+    - raw_personal_data_unless_required
+    - private_system_prompts
+  residency:
+    default: unspecified
+    fallback_across_boundary: forbidden
+  endpoint:
+    require_https_for_remote: true
+    allow_localhost_for_profiles: [private]
+    credentials_must_be_external_refs: true
+
+quality:
+  require_schema_validation_when_declared: true
+  require_evidence_for_external_claims: true
+  require_deterministic_check_when_available: true
+  judge_alone_cannot_declare_success: true
+  safety_or_authorization_regression_is_release_blocker: true
+  uncertainty_labels: [verified, inferred, unknown, blocked]
+
+side_effects:
+  classes:
+    none:
+      approval: not_required
+    reversible:
+      approval: task_scope_required
+    external:
+      approval: explicit_user_or_policy_required
+    destructive:
+      approval: explicit_user_required
+      confirmation_before_action: true
+  default: none
+  stop_on_missing_authorization: true
+
+observability:
+  record:
+    - run_id
+    - selected_profile
+    - selected_skills
+    - model_capability_class
+    - input_tokens_estimate
+    - output_tokens
+    - tool_call_count
+    - latency_ms
+    - cache_hit_class
+    - validation_status
+    - fallback_count
+  redact_before_persist: true
+  raw_prompt_persistence: forbidden
+
+validation:
+  required_files:
+    - profiles.yaml
+    - policies.yaml
+    - providers.yaml
+  fail_on_unknown_top_level_keys: true
+  fail_on_secret_values: true
+  fail_on_policy_conflict: true
+  warn_on_missing_telemetry: true

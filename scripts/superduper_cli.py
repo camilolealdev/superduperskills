@@ -14,6 +14,7 @@
 import os
 import sys
 import json
+import hashlib
 import glob
 import re
 import shutil
@@ -29,7 +30,12 @@ import urllib.request
 import urllib.parse
 import threading
 from pathlib import Path
-from typing import Dict, List, Set, Optional, Tuple, Any
+from typing import Dict, List, Set, Optional, Tuple, Any, Mapping
+
+try:
+    from runtime_core import RuntimeCore
+except ImportError:  # pragma: no cover - keeps the legacy CLI usable in partial installs
+    RuntimeCore = None
 
 try:  # Windows-only keypress API (arrow-key navigation)
     import msvcrt
@@ -43,7 +49,7 @@ if hasattr(sys.stdout, 'reconfigure'):
 # =============================================================================
 # 1. VERSION, METADATA & CROSS-PLATFORM KEY READER
 # =============================================================================
-__version__ = "6.0.7"
+__version__ = "6.1.0"
 __codename__ = "WorldClass"
 
 
@@ -196,6 +202,19 @@ ACTIVE_MANIFEST = os.path.join(AGENTS_DIR, 'ACTIVE-SKILLS.json')
 QUALIFICATION_DOC = os.path.join(AGENTS_DIR, 'PROJECT-QUALIFICATION.md')
 PROFILES_DIR = os.path.join(AGENTS_DIR, 'profiles')
 DESKTOP_CONFIG = os.path.join(AGENTS_DIR, 'desktop.json')
+SKILLS_LOCK = os.path.join(AGENTS_DIR, 'SKILLS-LOCK.json')
+
+# Agent targets are intentionally metadata/manifest targets.  The CLI never
+# copies or executes a remote skill as part of `add` or `use`.
+SUPPORTED_AGENT_TARGETS = ("cursor", "claude", "codex", "gemini", "opencode", "all")
+
+AGENT_TARGET_ROOTS = {
+    "cursor": os.path.join(WORKSPACE_DIR, ".cursor", "skills"),
+    "claude": os.path.join(WORKSPACE_DIR, ".claude", "skills"),
+    "codex": os.path.join(WORKSPACE_DIR, ".agents", "skills"),
+    "gemini": os.path.join(WORKSPACE_DIR, ".gemini", "skills"),
+    "opencode": os.path.join(WORKSPACE_DIR, ".config", "opencode", "skills"),
+}
 
 # =============================================================================
 # MASCOT: NOX THE BAT
@@ -294,7 +313,7 @@ class TerminalMouseManager:
 atexit.register(TerminalMouseManager.disable)
 
 # =============================================================================
-# 4. MANDATORY INVARIANT CORE SUITE (27 SKILLS)
+# 4. MANDATORY INVARIANT CORE SUITE (45 SKILLS)
 # =============================================================================
 MANDATORY_CORE_SUITE = [
     {"name": "caveman", "reason": "Output Compression (-75% token reduction)", "category": "CORE", "icon": "🪨"},
@@ -326,7 +345,25 @@ MANDATORY_CORE_SUITE = [
     {"name": "skills-cli", "reason": "Instalación & Distribución de Skills (`npx skills add`)", "category": "CORE", "icon": "📥"},
     # Bundled locally (skills/skill-inspector, skills/using-superpowers + obra-superpowers-*)
     {"name": "skill-inspector", "reason": "Revisión de Seguridad de Skills Pre-Instalación (NVIDIA SkillSpector)", "category": "CORE", "icon": "🕵️"},
-    {"name": "using-superpowers", "reason": "Disciplina de Proceso: brainstorming, debugging sistemático, verificación (obra/superpowers)", "category": "CORE", "icon": "🦸"}
+    {"name": "using-superpowers", "reason": "Disciplina de Proceso: brainstorming, debugging sistemático, verificación (obra/superpowers)", "category": "CORE", "icon": "🦸"},
+    {"name": "agent-skill-validator", "reason": "Valida formato, activación y calidad mínima antes de publicar una skill", "category": "CORE", "icon": "✅"},
+    {"name": "agent-supply-chain", "reason": "Audita integridad y procedencia de skills, plugins y dependencias externas", "category": "CORE", "icon": "🔏"},
+    {"name": "ai-regression-testing", "reason": "Detecta regresiones de comportamiento en workflows asistidos por IA", "category": "CORE", "icon": "🧪"},
+    {"name": "mcp-builder", "reason": "Diseña servidores MCP con contratos de herramientas seguros y útiles", "category": "CORE", "icon": "🔌"},
+    {"name": "verification-before-completion", "reason": "Exige evidencia verificable antes de declarar una tarea terminada", "category": "CORE", "icon": "🔎"},
+    {"name": "agent-evaluation", "reason": "Evalúa calidad, seguridad, coste y regresiones de agentes", "category": "CORE", "icon": "📊"},
+    {"name": "agent-observability", "reason": "Traza ejecuciones, herramientas, latencia y coste con redacción", "category": "CORE", "icon": "📡"},
+    {"name": "skill-security-review", "reason": "Audita skills antes de instalar, empaquetar o publicar", "category": "CORE", "icon": "🛡️"},
+    {"name": "mcp-security-review", "reason": "Revisa permisos, contratos y fronteras de confianza MCP", "category": "CORE", "icon": "🔌"},
+    {"name": "release-readiness", "reason": "Aplica una compuerta de release basada en evidencia y riesgo", "category": "CORE", "icon": "🚦"},
+    {"name": "skill-routing-contract", "reason": "Contrato explícito de activación, entradas, salidas y conflictos", "category": "CORE", "icon": "🧭"},
+    {"name": "skill-pack-compiler", "reason": "Compila el paquete mínimo de skills y contexto por tarea", "category": "CORE", "icon": "🧩"},
+    {"name": "provider-capability-registry", "reason": "Matriz verificable de capacidades multi-proveedor", "category": "CORE", "icon": "🗂️"},
+    {"name": "model-policy-router", "reason": "Enrutamiento por capacidad, calidad, privacidad, coste y latencia", "category": "CORE", "icon": "🛰️"},
+    {"name": "budget-aware-execution", "reason": "Presupuesto de tokens, herramientas, coste y escalamiento", "category": "CORE", "icon": "💸"},
+    {"name": "context-relevance-pruner", "reason": "Poda de contexto preservando restricciones y evidencia", "category": "CORE", "icon": "✂️"},
+    {"name": "structured-output-repair", "reason": "Validación y reparación limitada de salidas estructuradas", "category": "CORE", "icon": "🧱"},
+    {"name": "evidence-grounding-gate", "reason": "Compuerta de evidencia antes de declarar calidad o certeza", "category": "CORE", "icon": "📌"}
 ]
 
 # =============================================================================
@@ -373,10 +410,12 @@ CATEGORY_REGISTRY = {
             ("cybersecurity", "Auditoría de seguridad general y escaneo de vulnerabilidades"),
             ("owasp-security", "Verificación exhaustiva de OWASP Top 10:2025"),
             ("threat-model-analyst", "Modelado de amenazas STRIDE y vectores de ataque"),
-            ("security-auditor", "Auditoría estricta de código y sanitización de inputs"),
-            ("secret-scanner", "Detección y prevención de fuga de API keys y credenciales"),
+            ("secure-code-guardian", "Auditoría estricta de código y sanitización de inputs"),
+            ("secret-scanning", "Detección y prevención de fuga de API keys y credenciales"),
             ("cors-csrf-hardening", "Protección de cabeceras, CORS y tokens anti-CSRF"),
-            ("auth-patterns", "Patrones seguros de autenticación (JWT, OAuth, Sessions)")
+            ("auth-patterns", "Patrones seguros de autenticación (JWT, OAuth, Sessions)"),
+            ("skill-security-review", "Auditoría de seguridad de paquetes SKILL.md y scripts"),
+            ("mcp-security-review", "Auditoría de permisos, transporte y contratos MCP")
         ]
     },
     "BACKEND_API": {
@@ -435,7 +474,53 @@ CATEGORY_REGISTRY = {
             ("langchain-architect", "Cadenas, herramientas y memoria con LangChain / LangGraph"),
             ("rag-pipeline-expert", "Recuperación aumentada por generación (RAG) y embeddings"),
             ("prompt-improver", "Optimización y estructuración de prompts complejos"),
-            ("subagent-driven-development", "Descomposición y delegación de tareas en sub-agentes")
+            ("subagent-driven-development", "Descomposición y delegación de tareas en sub-agentes"),
+            ("agent-evaluation", "Evaluación reproducible de calidad, seguridad, coste y regresiones"),
+            ("agent-observability", "Trazas, métricas y replay seguro de ejecuciones de agentes"),
+            ("agent-incident-review", "Investigación causal y postmortem de incidentes agénticos")
+        ]
+    },
+    "RUNTIME_CORE": {
+        "title": "Runtime Core: Routing, Contexto & Calidad",
+        "icon": "🧠",
+        "skills": [
+            ("skill-routing-contract", "Contrato de activación, entradas, salidas y conflictos"),
+            ("skill-pack-compiler", "Compilación del paquete mínimo de skills y contexto"),
+            ("provider-capability-registry", "Matriz verificable de capacidades multi-proveedor"),
+            ("model-policy-router", "Routing por capacidad, calidad, privacidad, coste y latencia"),
+            ("budget-aware-execution", "Presupuesto de tokens, herramientas, reintentos y escalamiento"),
+            ("context-relevance-pruner", "Poda de contexto preservando restricciones y evidencia"),
+            ("structured-output-repair", "Validación y reparación limitada de salidas estructuradas"),
+            ("evidence-grounding-gate", "Compuerta de evidencia antes de declarar certeza")
+        ]
+    },
+    "RUNTIME_PROVIDER": {
+        "title": "Runtime Provider: Adaptadores, Fallback & Salud",
+        "icon": "🌐",
+        "skills": [
+            ("config-profile-manager", "Perfiles fast, balanced, quality, private y low-cost"),
+            ("provider-adapter-normalizer", "Traducción de contratos a protocolos de proveedores"),
+            ("model-fallback-cascade", "Fallback seguro con idempotencia y circuit breaker"),
+            ("provider-health-monitor", "Salud operativa, latencia, errores y rate limits"),
+            ("local-model-fallback", "Fallback local para privacidad, residencia y coste")
+        ]
+    },
+    "RUNTIME_TOKEN": {
+        "title": "Runtime Token: Caché & Herramientas",
+        "icon": "⚡",
+        "skills": [
+            ("prefix-cache-optimizer", "Reutilización de prefijos y caché por proveedor"),
+            ("semantic-cache-policy", "Caché semántica con hash, TTL y límites de privacidad"),
+            ("tool-call-minimizer", "Gating, agrupación y no-op de llamadas de herramientas")
+        ]
+    },
+    "RUNTIME_QUALITY": {
+        "title": "Runtime Quality: Benchmarks, Idiomas & Replay",
+        "icon": "📈",
+        "skills": [
+            ("multilingual-equivalence", "Preservación semántica entre español, inglés y chino"),
+            ("cost-quality-benchmark", "Medición de coste, tokens, latencia y calidad"),
+            ("trace-replay-regression", "Replay y regresiones de routing, calidad y seguridad")
         ]
     },
     "TESTING_QA": {
@@ -447,7 +532,10 @@ CATEGORY_REGISTRY = {
             ("tdd-workflow", "Desarrollo guiado por pruebas (Test-Driven Development)"),
             ("e2e-testing", "Pruebas E2E completas con Playwright y Cypress"),
             ("systematic-debugging", "Aislamiento causal y resolución sistemática de bugs"),
-            ("performance-benchmarking", "Métricas de estrés, carga y profiling de memoria")
+            ("performance-testing", "Métricas de estrés, carga y profiling de memoria"),
+            ("pairwise-test-generation", "Matrices combinatorias compactas con restricciones explícitas"),
+            ("api-contract-fuzzing", "Fuzzing de APIs guiado por contrato y autorización"),
+            ("release-readiness", "Gate de release con pruebas, seguridad, rollback y operación")
         ]
     },
     "MARKETING_GROWTH": {
@@ -461,7 +549,10 @@ CATEGORY_REGISTRY = {
             ("social-media-strategy", "Estrategia multicanal de redes"),
             ("paid-ads", "Publicidad de pago y optimización"),
             ("market-research", "Mercado, personas y tendencias"),
-            ("brand-voice-enforcement", "Consistencia de voz de marca")
+            ("brand-voice-enforcement", "Consistencia de voz de marca"),
+            ("launch-experiment", "Diseño y medición de lanzamientos y campañas de producto"),
+            ("competitor-signal-audit", "Comparación de competidores con señales públicas normalizadas"),
+            ("marketplace-readiness", "Preparación de skills y herramientas para marketplaces")
         ]
     },
     "SEO_CONTENT": {
@@ -684,7 +775,12 @@ CATEGORY_REGISTRY = {
             ("understand-anything", "Comprensión del repo como contexto"),
             ("skills-cli", "Instalación y distribución de skills"),
             ("skill-inspector", "Revisión de seguridad de skills pre-instalación"),
-            ("using-superpowers", "Disciplina de proceso: brainstorming, debugging, verificación")
+            ("using-superpowers", "Disciplina de proceso: brainstorming, debugging, verificación"),
+            ("agent-skill-validator", "Valida skills contra el formato Agent Skills antes de publicarlas"),
+            ("agent-supply-chain", "Audita integridad y procedencia de skills y dependencias"),
+            ("ai-regression-testing", "Pruebas de regresión para workflows asistidos por IA"),
+            ("mcp-builder", "Diseño de servidores MCP y contratos de herramientas"),
+            ("verification-before-completion", "Evidencia verificable antes de declarar terminado")
         ]
     }
 }
@@ -1324,13 +1420,17 @@ class SkillCatalog:
 
     @classmethod
     def keys(cls, skills: List[Dict[str, str]]) -> List[str]:
-        """Category keys that have at least one skill, registry order, OTHER last."""
+        """All catalog categories with registry order plus newly shipped categories."""
         present = {s["cat"] for s in skills}
-        return [k for k in list(CATEGORY_REGISTRY) + [cls.OTHER] if k in present]
+        registered = [k for k in CATEGORY_REGISTRY if k in present]
+        extras = sorted(present - set(registered) - {cls.OTHER})
+        if cls.OTHER in present:
+            extras.append(cls.OTHER)
+        return registered + extras
 
     @classmethod
     def title(cls, key: str) -> str:
-        return CATEGORY_REGISTRY[key]["title"] if key in CATEGORY_REGISTRY else "Otros / Sin clasificar"
+        return CATEGORY_REGISTRY[key]["title"] if key in CATEGORY_REGISTRY else str(key or cls.OTHER).replace('_', ' ').title()
 
     @classmethod
     def icon(cls, key: str) -> str:
@@ -1529,6 +1629,185 @@ Habilidad creada e integrada por el usuario a través del orquestador.
             
         ManifestController.toggle_skill(clean_name, force_state=True)
         return True, f"{C.EMERALD}✨ Skill '{clean_name}' ingested at {sk_path} and activated.{C.RESET}"
+
+
+class SkillDistribution:
+    """Safe local discovery and distribution of bundled skills.
+
+    This intentionally stays offline: ``find`` reads the local catalog,
+    ``use`` prints a prompt, and ``add`` copies only an existing bundled
+    ``SKILL.md`` to an explicit project agent target.  The lock records a
+    deterministic folder hash so ``check`` can detect drift without running
+    the skill or contacting a remote service.
+    """
+
+    @staticmethod
+    def _load_json(path: str, fallback: Any) -> Any:
+        try:
+            with open(path, "r", encoding="utf-8") as handle:
+                return json.load(handle)
+        except (OSError, ValueError, TypeError):
+            return fallback
+
+    @staticmethod
+    def _catalog() -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        catalog_path = os.path.join(REPO_ROOT, "skills-catalog.json")
+        metadata_path = os.path.join(REPO_ROOT, "skills-catalog.metadata.json")
+        catalog = SkillDistribution._load_json(catalog_path, {})
+        metadata = SkillDistribution._load_json(metadata_path, {})
+        return (catalog if isinstance(catalog, dict) else {},
+                metadata.get("skills", {}) if isinstance(metadata, dict) else {})
+
+    @staticmethod
+    def _entry(name: str, value: Any, metadata: Mapping[str, Any]) -> Dict[str, Any]:
+        legacy = {"category": value[0], "description": value[1]} if isinstance(value, list) else (value or {})
+        item = dict(legacy)
+        if isinstance(metadata, Mapping):
+            item.update(metadata)
+        provenance = item.get("provenance") if isinstance(item.get("provenance"), Mapping) else {}
+        artifact = item.get("artifact") if isinstance(item.get("artifact"), Mapping) else {}
+        freshness = item.get("freshness") if isinstance(item.get("freshness"), Mapping) else {}
+        audit = item.get("audit") if isinstance(item.get("audit"), Mapping) else {}
+        def scalar(value: Any, *keys: str) -> str:
+            if isinstance(value, Mapping):
+                for key in keys:
+                    if value.get(key):
+                        return str(value[key])
+                return ""
+            return str(value or "")
+        def values(value: Any) -> List[str]:
+            if isinstance(value, Mapping) and "declared" in value:
+                value = value.get("declared")
+            if isinstance(value, list):
+                return [str(v) for v in value if str(v).strip()]
+            return [part.strip() for part in str(value or "").split(",") if part.strip()]
+        return {
+            "name": name,
+            "category": str(item.get("category") or "OTHER"),
+            "description": str(item.get("description") or ""),
+            "agents": values(item.get("agents")),
+            "providers": values(item.get("providers")),
+            "trust": scalar(item.get("trust") or audit.get("security_status"), "id", "status", "name"),
+            "status": scalar(item.get("status") or freshness.get("status") or audit.get("status"), "id", "status", "name"),
+            "license": scalar(item.get("license"), "id", "status", "name"),
+            "source": scalar(item.get("source") or provenance, "repository", "source_ref", "source"),
+            "path": scalar(item.get("path") or artifact or provenance, "path"),
+            "activity": scalar(item.get("activity") or freshness, "last_modified", "source_last_updated"),
+        }
+
+    @staticmethod
+    def find(query: str = "", category: str = "", agent: str = "", provider: str = "", limit: int = 25) -> List[Dict[str, Any]]:
+        catalog, metadata = SkillDistribution._catalog()
+        needle = query.lower().strip()
+        results = []
+        for name, value in catalog.items():
+            item = SkillDistribution._entry(name, value, metadata.get(name, {}))
+            haystack = " ".join([item["name"], item["category"], item["description"], *item["agents"], *item["providers"]]).lower()
+            if needle and needle not in haystack:
+                continue
+            if category and category.lower() not in item["category"].lower():
+                continue
+            if agent and agent.lower() not in [value.lower() for value in item["agents"]]:
+                continue
+            if provider and provider.lower() not in [value.lower() for value in item["providers"]]:
+                continue
+            results.append(item)
+        return sorted(results, key=lambda item: item["name"].lower())[:max(1, min(limit, 500))]
+
+    @staticmethod
+    def _hash_path(path: str) -> str:
+        digest = hashlib.sha256()
+        for root, dirs, files in os.walk(path):
+            dirs[:] = sorted(directory for directory in dirs if directory not in {".git", "__pycache__"})
+            for filename in sorted(files):
+                file_path = os.path.join(root, filename)
+                relative = os.path.relpath(file_path, path).replace(os.sep, "/")
+                digest.update(relative.encode("utf-8"))
+                digest.update(b"\0")
+                with open(file_path, "rb") as handle:
+                    digest.update(handle.read())
+        return digest.hexdigest()
+
+    @staticmethod
+    def _load_lock() -> Dict[str, Any]:
+        value = SkillDistribution._load_json(SKILLS_LOCK, {})
+        return value if isinstance(value, dict) else {}
+
+    @staticmethod
+    def _save_lock(lock: Dict[str, Any]) -> None:
+        os.makedirs(AGENTS_DIR, exist_ok=True)
+        with open(SKILLS_LOCK, "w", encoding="utf-8") as handle:
+            json.dump(lock, handle, indent=2, ensure_ascii=False)
+            handle.write("\n")
+
+    @staticmethod
+    def add(name: str, agents: List[str], force: bool = False, dry_run: bool = False) -> Dict[str, Any]:
+        catalog, _ = SkillDistribution._catalog()
+        if name not in catalog:
+            return {"status": "NOT_FOUND", "skill": name, "error": "Skill is not in the local catalog."}
+        source = os.path.join(SKILLS_DIR, name)
+        source_file = os.path.join(source, "SKILL.md")
+        if not os.path.isfile(source_file):
+            return {"status": "UNAVAILABLE", "skill": name, "error": "Catalog entry has no bundled SKILL.md artifact."}
+        selected = list(AGENT_TARGET_ROOTS) if "all" in agents else [agent for agent in agents if agent in AGENT_TARGET_ROOTS]
+        if not selected:
+            return {"status": "INVALID_TARGET", "skill": name, "error": f"Choose one of: {', '.join(SUPPORTED_AGENT_TARGETS)}"}
+        destinations = []
+        for agent in selected:
+            destination = os.path.join(AGENT_TARGET_ROOTS[agent], name)
+            destinations.append({"agent": agent, "path": os.path.relpath(destination, WORKSPACE_DIR)})
+            if dry_run:
+                continue
+            os.makedirs(os.path.dirname(destination), exist_ok=True)
+            if os.path.isdir(destination) and not force:
+                continue
+            os.makedirs(destination, exist_ok=True)
+            for root, dirs, files in os.walk(source):
+                rel_root = os.path.relpath(root, source)
+                target_root = destination if rel_root == "." else os.path.join(destination, rel_root)
+                os.makedirs(target_root, exist_ok=True)
+                for filename in files:
+                    target_file = os.path.join(target_root, filename)
+                    if force or not os.path.exists(target_file):
+                        shutil.copy2(os.path.join(root, filename), target_file)
+        if not dry_run:
+            lock = SkillDistribution._load_lock()
+            lock.setdefault("version", 1)
+            lock.setdefault("source", "superduperskills")
+            lock.setdefault("skills", {})
+            lock["skills"][name] = {
+                "source": "bundled",
+                "sourceType": "local",
+                "computedHash": SkillDistribution._hash_path(source),
+                "agents": selected,
+                "paths": [item["path"] for item in destinations],
+            }
+            SkillDistribution._save_lock(lock)
+        return {"status": "DRY_RUN" if dry_run else "ADDED", "skill": name, "source": source, "targets": destinations, "lock": os.path.relpath(SKILLS_LOCK, WORKSPACE_DIR)}
+
+    @staticmethod
+    def use(name: str, raw: bool = False) -> Dict[str, Any]:
+        source = os.path.join(SKILLS_DIR, name, "SKILL.md")
+        if not os.path.isfile(source):
+            return {"status": "UNAVAILABLE", "skill": name, "error": "Skill is not available in the local vault."}
+        with open(source, "r", encoding="utf-8", errors="replace") as handle:
+            content = handle.read()
+        return {"status": "READY", "skill": name, "path": source, "prompt": content if raw else f"Use the following skill instructions for this task.\n\n{content}"}
+
+    @staticmethod
+    def check() -> Dict[str, Any]:
+        lock = SkillDistribution._load_lock()
+        skills = lock.get("skills", {}) if isinstance(lock, Mapping) else {}
+        results = []
+        for name, entry in sorted(skills.items()):
+            paths = entry.get("paths", []) if isinstance(entry, Mapping) else []
+            states = []
+            for rel_path in paths:
+                path = os.path.join(WORKSPACE_DIR, rel_path)
+                states.append("missing" if not os.path.isdir(path) else "modified" if SkillDistribution._hash_path(path) != entry.get("computedHash") else "tracked")
+            status = "missing" if "missing" in states else "modified" if "modified" in states else "tracked"
+            results.append({"name": name, "status": status, "paths": paths})
+        return {"status": "PASSED" if all(item["status"] == "tracked" for item in results) else "DRIFT", "lock": SKILLS_LOCK, "skills": results}
 
 # =============================================================================
 # 12. MULTI-CLI AGENT SYNCHRONIZER & HEALTH DOCTOR
@@ -1804,13 +2083,13 @@ class MissionModesEngine:
             "description": "Máxima seguridad OWASP Top 10, escaneo de secretos, arnés de pruebas y cero deuda técnica.",
             "skills": [
                 ("agentshield", "Escudo contra prompt injection y comandos destructivos"),
-                ("owasp-top10", "Verificación exhaustiva de OWASP Top 10:2025"),
+                ("owasp-security", "Verificación exhaustiva de OWASP Top 10:2025"),
                 ("threat-model-analyst", "Modelado de amenazas STRIDE y vectores de ataque"),
-                ("security-auditor", "Auditoría estricta de código y sanitización de inputs"),
-                ("secret-scanner", "Detección y prevención de fuga de API keys"),
+                ("secure-code-guardian", "Auditoría estricta de código y sanitización de inputs"),
+                ("secret-scanning", "Detección y prevención de fuga de API keys"),
                 ("harness", "Arnés de verificación continua automatizada"),
                 ("systematic-debugging", "Aislamiento causal y resolución sistemática de bugs"),
-                ("performance-benchmarking", "Métricas de estrés, carga y profiling")
+                ("performance-testing", "Métricas de estrés, carga y profiling")
             ]
         },
         "refactor": {
@@ -2510,7 +2789,7 @@ class WebCompanionServer:
     <div class="panel">
       <div class="panel-header">
         <span>⚡ Matriz Activa & Búsqueda</span>
-        <span style="font-size: 0.8rem; color: var(--text-muted);" id="searchCount">3,325 en bóveda</span>
+        <span style="font-size: 0.8rem; color: var(--text-muted);" id="searchCount">3,600+ en bóveda</span>
       </div>
       <input type="text" id="searchInput" class="search-input" placeholder="Buscar skills (react, security, emil, tdd)..." oninput="debounceSearch()">
       <select id="catFilter" class="search-input" onchange="doSearch()"><option value="">Todas las categorías</option></select>
@@ -2796,7 +3075,7 @@ class GitBranchEngine:
 # 21. SKILLS QUALITY BENCHMARK SCORECARD ENGINE
 # =============================================================================
 class SkillBenchmarkEngine:
-    """Evalúa la calidad estructural y semántica de las 3,325 skills de la bóveda."""
+    """Evalúa la calidad estructural y semántica de las 3,600+ skills de la bóveda."""
 
     @staticmethod
     def run_benchmark(limit: int = 40) -> Dict[str, Any]:
@@ -2893,6 +3172,7 @@ def render_main_menu_grid() -> str:
         ("8", "🧙", "Socratic Wizard",       "Full qualification survey"),
         ("9", "📊", "Stats & Dashboard",     "Metrics & category breakdown"),
         ("b", "⚡", "Token Budget Meter",    "Context window simulator"),
+        ("r", "🧠", "Runtime Core",           "Route + budget + context"),
         ("m", "🎯", "Mission Modes",         "1-Click MVP/Harden/Design"),
         ("u", "🌐", "Companion Web UI",     "Browser dashboard (:4242)"),
         ("a", "🧠", "Copilot Ask Terminal",  "Grounded AI query assistant"),
@@ -2971,6 +3251,25 @@ def run_interactive_tui():
             view_stats_dashboard()
         elif cmd in ('b', 'budget', '/budget', '/tokens'):
             view_token_budget()
+        elif cmd in ('r', 'runtime', '/runtime', '/optimize'):
+            if RuntimeCore is not None:
+                task = arg or input(f"\n  {C.GEMINI_CYAN}❯ Runtime task:{C.RESET} ").strip()
+                if task:
+                    result = RuntimeCore().plan(task)
+                    print(render_card(
+                        "Runtime Core Plan",
+                        [
+                            f"Provider: {result['provider']['name']}",
+                            f"Skills: {', '.join(item['name'] for item in result['skills']) or 'none'}",
+                            f"Context: {result['context_stats']['estimated_tokens']} estimated tokens",
+                        ],
+                        width=74,
+                        border_color=C.SLATE_DARK,
+                        accent_icon="🧠",
+                    ))
+                    print(f"\n{result['context']}")
+            else:
+                print(f"\n  {BOX['fail']} Runtime Core module unavailable.\n")
         elif cmd in ('m', 'mode', '/mode', '/mission'):
             view_mission_modes(mode_name=arg if arg else None)
         elif cmd in ('u', 'ui', 'web', '/ui', '/web'):
@@ -3030,15 +3329,16 @@ def view_help_card():
     headers = ["Command", "Alias / Slash", "Description"]
     rows = [
         ["Scan", "1, /scan", "Inspect project dependencies, frameworks and recommend skills"],
-        ["Core Suite", "2, /core", "Verify the 19 mandatory invariant governance skills"],
+        ["Core Suite", "2, /core", "Verify the 45 mandatory invariant governance skills"],
         ["Category", "3, /category", "Toggle skills interactively by technology category"],
-        ["Search", "4, /search <q>", "Live vault search across 3,300+ agent skills"],
+        ["Search", "4, /search <q>", "Live vault search across 3,600+ agent skills"],
         ["Ingest", "5, /ingest <url>", "Import remote skill from GitHub or create custom"],
         ["Sync", "6, /sync", "Sync active matrix into Cursor, Claude Code, OpenCode"],
         ["Audit", "7, /audit", "Verify that physical SKILL.md files exist on disk"],
         ["Wizard", "8, /wizard", "Socratic qualification survey to calibrate agent context"],
         ["Stats", "9, /stats", "Visual usage metrics and category distribution"],
         ["Token Budget", "b, /budget", "Simulate LLM context window and token economy"],
+        ["Runtime Core", "r, /runtime", "Route skills/models and compile minimal context"],
         ["Mission Modes", "m, /mode <name>", "1-Click MVP, Hardening, Refactor, Design, Fullstack"],
         ["Companion Web UI", "u, /ui", "Launch local browser dashboard at http://localhost:4242"],
         ["Copilot Ask", "a, /ask <q>", "Terminal query assistant grounded in active skills"],
@@ -3186,7 +3486,7 @@ def manage_single_category(cat_key: str):
             time.sleep(0.3)
 
 def view_vault_search(initial_query: str = "", interactive: bool = True):
-    print_header("LIVE VAULT SEARCH (3,300+ SKILLS)")
+    print_header("LIVE VAULT SEARCH (3,600+ SKILLS)")
     query = initial_query or input(f"  {C.GEMINI_CYAN}❯ Search query (e.g. react, security, anim, nextjs, tdd):{C.RESET} ").strip()
     if not query:
         return
@@ -3739,14 +4039,14 @@ def build_parser() -> argparse.ArgumentParser:
         prog='superduperskills',
         parents=[common_parser],
         description=f"""{C.GEMINI_CYAN}{C.BOLD}SuperDuperSkills Agentic CLI & Discovery Control Center{C.RESET}
-  v{__version__} «{__codename__}» — 3,300+ AI Agent Skills for Claude, Gemini, Cursor, Codex""",
+  v{__version__} «{__codename__}» — 3,600+ AI Agent Skills for Claude, Gemini, Cursor, Codex""",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=f"""{C.SLATE_DARK}───────────────────────────────────────────────────────────────{C.RESET}
 {C.BOLD}{C.GEMINI_CYAN}Quick Examples:{C.RESET}
   $ sds                        {C.SLATE_MUTED}# Launch interactive Gemini/Claude REPL (with mouse){C.RESET}
   $ sds scan                   {C.SLATE_MUTED}# Inspect project stack & recommended skills{C.RESET}
   $ sds doctor                 {C.SLATE_MUTED}# Run full health diagnostics{C.RESET}
-  $ sds search react           {C.SLATE_MUTED}# Search 3,300+ skills in catalog{C.RESET}
+  $ sds search react           {C.SLATE_MUTED}# Search 3,600+ skills in catalog{C.RESET}
   $ sds toggle emil-design-eng {C.SLATE_MUTED}# Toggle skill ON/OFF{C.RESET}
   $ sds sync                   {C.SLATE_MUTED}# Sync matrix to Cursor and OpenCode{C.RESET}
 {C.SLATE_DARK}───────────────────────────────────────────────────────────────{C.RESET}
@@ -3771,11 +4071,37 @@ def build_parser() -> argparse.ArgumentParser:
     sp_toggle.add_argument("--on", action="store_true", help="Force enable")
     sp_toggle.add_argument("--off", action="store_true", help="Force disable")
     
-    sp_search = subparsers.add_parser("search", parents=[common_parser], help="Search the 3,300+ skill vault")
+    sp_search = subparsers.add_parser("search", parents=[common_parser], help="Search the 3,600+ skill vault")
     sp_search.add_argument("query", type=str, help="Search query")
     sp_search.add_argument("--limit", "-l", type=int, default=25, help="Result limit")
+
+    sp_find = subparsers.add_parser("find", parents=[common_parser], help="Discover skills from the local catalog")
+    sp_find.add_argument("query", nargs="?", default="", help="Text in name, description or category")
+    sp_find.add_argument("--category", "-c", default="", help="Filter by category")
+    sp_find.add_argument("--agent", "-a", default="", help="Filter by compatible agent")
+    sp_find.add_argument("--provider", default="", help="Filter by model/provider")
+    sp_find.add_argument("--limit", "-l", type=int, default=25, help="Result limit")
+
+    sp_add = subparsers.add_parser("add", parents=[common_parser], help="Install a bundled skill into an agent target")
+    sp_add.add_argument("skill_name", type=str, help="Skill identifier from the local catalog")
+    sp_add.add_argument("--agent", "-a", action="append", choices=list(SUPPORTED_AGENT_TARGETS), default=[], help="Project agent target; repeatable (default: codex)")
+    sp_add.add_argument("--force", action="store_true", help="Overwrite existing files")
+    sp_add.add_argument("--dry-run", action="store_true", help="Preview targets without writing")
+
+    sp_use = subparsers.add_parser("use", parents=[common_parser], help="Print one local skill as a ready-to-use prompt")
+    sp_use.add_argument("skill_name", type=str, help="Skill identifier")
+    sp_use.add_argument("--raw", action="store_true", help="Print the raw SKILL.md instead of a wrapped prompt")
+
+    subparsers.add_parser("check", parents=[common_parser], help="Check installed skill lock hashes for drift")
     
     sp_budget = subparsers.add_parser("budget", parents=[common_parser], help="Token budget estimator & context simulator")
+
+    sp_runtime = subparsers.add_parser("runtime", parents=[common_parser], help="Build a provider-neutral Runtime Core plan")
+    sp_runtime.add_argument("runtime_action", nargs="?", choices=["plan", "doctor"], default="plan")
+    sp_runtime.add_argument("task", nargs="*", help="Task to route and compile; stdin is used when omitted")
+    sp_runtime.add_argument("--profile", default="balanced", choices=["fast", "balanced", "quality", "private", "low-cost"])
+    sp_runtime.add_argument("--provider", default=None, help="Optional configured provider name")
+    sp_runtime.add_argument("--skill", action="append", default=[], help="Explicit skill to include; repeatable")
     
     sp_mode = subparsers.add_parser("mode", parents=[common_parser], help="1-Click Mission Mode presets (mvp, harden, refactor, design, fullstack, ai-agents)")
     sp_mode.add_argument("mode_name", nargs="?", choices=["mvp", "harden", "refactor", "design", "fullstack", "ai-agents"], help="Target mission mode")
@@ -4017,11 +4343,107 @@ def main():
         else:
             view_vault_search(initial_query=args.query, interactive=False)
 
+    elif args.command == "find":
+        result = SkillDistribution.find(args.query, args.category, args.agent, args.provider, args.limit)
+        if args.json:
+            out(result)
+        else:
+            rows = [[item["name"], item["category"], item["status"] or "—", item["description"][:72]] for item in result]
+            print(render_table(["Skill", "Category", "Status", "Description"], rows, border_color=C.SLATE_DARK))
+            print(f"\n  {len(result)} result(s). Use --json for machine-readable output.")
+
+    elif args.command == "add":
+        result = SkillDistribution.add(args.skill_name, args.agent or ["codex"], args.force, args.dry_run)
+        if args.json:
+            out(result)
+        else:
+            print(f"\n  {result.get('status')}: {result.get('skill', args.skill_name)}")
+            if result.get("error"):
+                print(f"  {result['error']}")
+            for target in result.get("targets", []):
+                print(f"  → {target['agent']}: {target['path']}")
+
+    elif args.command == "use":
+        result = SkillDistribution.use(args.skill_name, args.raw)
+        if args.json:
+            out(result)
+        elif result.get("error"):
+            print(f"\n  {result['status']}: {result['error']}\n")
+        else:
+            print(result["prompt"])
+
+    elif args.command == "check":
+        result = SkillDistribution.check()
+        if args.json:
+            out(result)
+        else:
+            print(f"\n  {result['status']}: {len(result['skills'])} locked skill(s)")
+            for item in result["skills"]:
+                print(f"  {item['status']:>8}  {item['name']}")
+
     elif args.command == "budget":
         if args.json:
             out(TokenBudgetEngine.calculate_budget())
         else:
             view_token_budget()
+
+    elif args.command == "runtime":
+        if RuntimeCore is None:
+            result = {
+                "status": "FAIL",
+                "error": "Runtime Core module is unavailable in this installation.",
+            }
+        else:
+            runtime = RuntimeCore()
+            if args.runtime_action == "doctor":
+                result = runtime.doctor()
+            else:
+                task = " ".join(args.task).strip() if args.task else sys.stdin.read().strip()
+                if not task:
+                    result = {
+                        "status": "FAIL",
+                        "error": "A task is required as arguments or stdin.",
+                    }
+                else:
+                    result = runtime.plan(
+                        task,
+                        profile_name=args.profile,
+                        requested_skills=args.skill,
+                        provider=args.provider,
+                    )
+        if args.json:
+            out(result)
+        elif result.get("status") == "FAIL":
+            print(f"\n  {BOX['fail']} {result['error']}\n")
+        elif args.runtime_action == "doctor":
+            print_header("RUNTIME CORE DOCTOR")
+            print(render_card(
+                "Runtime Core v1",
+                [
+                    f"Status: {result['status']}",
+                    f"Profiles: {', '.join(result['profiles'])}",
+                    f"Providers: {', '.join(result['providers'])}",
+                    f"Checks: {sum(1 for item in result['checks'] if item['ok'])}/{len(result['checks'])} passed",
+                ],
+                width=74,
+                border_color=C.SLATE_DARK,
+                accent_icon="⚙",
+            ))
+        else:
+            print_header("RUNTIME CORE PLAN")
+            print(render_card(
+                f"Profile: {result['profile']['name']}",
+                [
+                    f"Provider: {result['provider']['name']}",
+                    f"Skills: {', '.join(item['name'] for item in result['skills']) or 'none'}",
+                    f"Estimated context: {result['context_stats']['estimated_tokens']} tokens",
+                    f"Quality target: {result['quality']['target']}",
+                ],
+                width=74,
+                border_color=C.SLATE_DARK,
+                accent_icon="⚡",
+            ))
+            print(f"\n{result['context']}")
 
     elif args.command == "mode":
         if args.mode_name:

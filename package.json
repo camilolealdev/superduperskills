@@ -1,13 +1,16 @@
 {
   "name": "superduperskills",
-  "version": "6.0.7",
-  "description": "The Ultimate Multi-Agent Skills Hub & Governance Suite (3,500+ Curated AI Agent Skills for Claude, Gemini, Cursor, Codex)",
+  "version": "6.1.0",
+  "description": "The Ultimate Multi-Agent Skills Hub & Governance Suite (3,600+ Curated AI Agent Skills for Claude, Gemini, Cursor, Codex)",
   "main": "bin/superduperskills.js",
   "files": [
     "bin",
     "scripts",
     "completions",
+    "config",
     "skills-catalog.json",
+    "skills-catalog.metadata.json",
+    "schemas",
     "!**/*.pyc"
   ],
   "bin": {
@@ -26,6 +29,8 @@
     "eval": "node ./bin/superduperskills.js eval",
     "scan": "node ./bin/superduperskills.js scan",
     "budget": "node ./bin/superduperskills.js budget",
+    "runtime": "node ./bin/superduperskills.js runtime",
+    "test": "python -m unittest discover -s tests -p \"test_*.py\"",
     "mode": "node ./bin/superduperskills.js mode",
     "prompt": "node ./bin/superduperskills.js prompt",
     "watch": "node ./bin/superduperskills.js watch",

@@ -1,7 +1,7 @@
 # 🚀 SuperDuperSkills
 
 > **🇬🇧 EN / 🇪🇸 ES — Bilingual documentation.**
-> The ultimate multi-agent skills vault & governance suite: **3,900+ curated `SKILL.md` files** (3,500+ bundled entries from **30+ verified source libraries**) for Claude Code, Gemini CLI, OpenAI Codex, Cursor, OpenCode and every major AI agent — with an interactive web catalog and a project-qualification engine.
+> The ultimate multi-agent skills vault & governance suite: **3,600+ curated `SKILL.md` files** (3,600+ bundled entries from **30+ verified source libraries**) for Claude Code, Gemini CLI, OpenAI Codex, Cursor, OpenCode and every major AI agent — with an interactive web catalog and a project-qualification engine.
 
 ---
 
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="#-overview--visión-general"><img src="https://img.shields.io/badge/Skills--Vault-3%2C325%2B-00f2fe?style=for-the-badge&logo=ai&logoColor=black" alt="Vault Size" /></a>
+  <a href="#-overview--visión-general"><img src="https://img.shields.io/badge/Skills--Vault-3%2C591%2B-00f2fe?style=for-the-badge&logo=ai&logoColor=black" alt="Vault Size" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge&logo=open-source-initiative&logoColor=white" alt="License: MIT" /></a>
   <a href="#-author--autor"><img src="https://img.shields.io/badge/Author-Camilo_Leal-7f00ff?style=for-the-badge&logo=github&logoColor=white" alt="Author" /></a>
   <a href="https://easy-marketing.xyz"><img src="https://img.shields.io/badge/Powered_by-easy--marketing.xyz-ff007f?style=for-the-badge&logo=fastapi&logoColor=white" alt="Easy Marketing" /></a>
@@ -50,7 +50,7 @@
 
 ### 🇬🇧 English
 
-**SuperDuperSkills** is a **universal, multi-CLI AI-agent skills ecosystem**. It bundles thousands of professionally maintained agent skills — reusable, self-contained instruction packages (`SKILL.md`) — from 30+ verified open-source libraries, **deduplicates them**, organizes them into **20 categories**, and installs them natively into whichever AI coding tool you use.
+**SuperDuperSkills** is a **universal, multi-CLI AI-agent skills ecosystem**. It bundles thousands of professionally maintained agent skills — reusable, self-contained instruction packages (`SKILL.md`) — from 30+ verified open-source libraries, **deduplicates them**, organizes them into **26 catalog categories**, and installs them natively into whichever AI coding tool you use.
 
 It also ships an **Interactive Project Qualification Engine**: before any code is generated, an orchestrator inspects your repository (or interviews you) to qualify which skills actually apply to your project, so agents load only what they need — saving tokens and avoiding prompt bloat.
 
@@ -109,8 +109,8 @@ Incluye además un **Motor Interactivo de Cualificación de Proyectos**: antes d
 
 | Metric · Métrica | Value · Valor |
 |---|---|
-| 🗂️ Bundled `SKILL.md` files (bóveda) | **3,900+** |
-| 📦 Bundled skill entries in `skills/` | **3,500+** |
+| 🗂️ Bundled `SKILL.md` files (bóveda) | **3,600+** |
+| 📦 Bundled skill entries in `skills/` | **3,600+** |
 | 🏷️ Skill categories | **17** |
 | 📚 Verified source libraries | **30+** |
 | 🤖 Supported AI CLIs | **8+** |
@@ -132,7 +132,7 @@ Incluye además un **Motor Interactivo de Cualificación de Proyectos**: antes d
 | [`SECURITY.md`](SECURITY.md) | Vulnerability reporting policy. | Política de reporte de vulnerabilidades. |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Contributor covenant (ES/EN). | Pacto de contribución (ES/EN). |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version history. | Historial de versiones. |
-| [`SKILLS-INDEX.md`](SKILLS-INDEX.md) | Deduplicated index of 3,500+ bundled skills with source repos. | Índice deduplicado de 3,500+ skills con repos de origen. |
+| [`SKILLS-INDEX.md`](SKILLS-INDEX.md) | Deduplicated index of 3,600+ bundled skills with source repos. | Índice deduplicado de 3,600+ skills con repos de origen. |
 | [`UNIFIED-KNOWLEDGE.md`](UNIFIED-KNOWLEDGE.md) | Unified multi-knowledge taxonomy & duplicate merge-map. | Taxonomía multi-conocimiento unificada y merge-map de duplicados. |
 | [`skills-inventory.md`](skills-inventory.md) | Inventory per source repository. | Inventario por repositorio de origen. |
 | [`install.sh`](install.sh) | Linux/macOS installer (multi-target, dry-run). | Instalador Linux/macOS (multi-target, dry-run). |
@@ -148,7 +148,7 @@ Incluye además un **Motor Interactivo de Cualificación de Proyectos**: antes d
 | [`docs/index.html`](docs/index.html) | Built site copy (GitHub Pages). | Copia construida del sitio (GitHub Pages). |
 | [`index.html`](index.html) | Root/Vercel site copy with extra OG meta. | Copia raíz/Vercel del sitio con OG meta extra. |
 | [`docs/assets/`](docs/assets/) | README images (hero, diagrams, infographics). | Imágenes del README (hero, diagramas, infografías). |
-| [`skills/`](skills/) | **The vault** — 3,572+ packaged skills (each `SKILL.md`). | **La bóveda** — 3,572+ skills empaquetadas (cada `SKILL.md`). |
+| [`skills/`](skills/) | **The vault** — 3,600+ packaged skills (each `SKILL.md`). | **La bóveda** — 3,600+ skills empaquetadas (cada `SKILL.md`). |
 | [`.github/workflows/`](.github/workflows/) | CI: build/minify site, GH-Pages deploy, PR previews. | CI: build/minify sitio, deploy GH-Pages, previews de PRs. |
 
 ---
@@ -215,7 +215,7 @@ sds update                                    # download the skills vault (~/.su
 sds completions install --shell powershell    # tab completion (bash | zsh | fish | powershell)
 ```
 
-The npm package ships only the CLI; skills come from `sds update`, `~/.claude/skills`, or a clone of this repo · El paquete npm incluye solo el CLI; los skills vienen de `sds update`, `~/.claude/skills` o de un clon del repo.
+The npm package ships the CLI plus Runtime Core configuration; the skill vault is loaded by `sds update`, `~/.claude/skills`, or a clone of this repo · El paquete npm incluye el CLI y la configuración del Runtime Core; la bóveda de skills se carga con `sds update`, `~/.claude/skills` o un clon del repo.
 
 Requires Node ≥ 18 and Python 3 (`python`, `py -3` or `python3`). Do not type the leading `$` of docs snippets in PowerShell · No escribas el `$` inicial en PowerShell.
 
@@ -235,17 +235,23 @@ A block-art bat that follows what the CLI is doing · Un murciélago de bloques 
 
 It appears in the banner (terminals ≥ 101 columns), every command header, spinners, the `doctor` verdict, the exit message and the web dashboard. Disable it with `SDS_NO_MASCOT=1` or `NO_COLOR=1` · Se desactiva con `SDS_NO_MASCOT=1` o `NO_COLOR=1`.
 
-## 💻 CLI Command Center · Centro de Comando CLI (v6.0.7 «WorldClass»)
+## 💻 CLI Command Center · Centro de Comando CLI (v6.1.0 «WorldClass»)
 
 | Command · Comando | 🇬🇧 Purpose | 🇪🇸 Propósito |
 |---|---|---|
-| `browse [category]` | 📚 Browse **all** skills by category (18 categories, paging, `--search`, `--json`); `sds` → `v` for the interactive browser | 📚 Explora **todas** las skills por categoría (18 categorías, paginado, `--search`, `--json`); `sds` → `v` para el explorador interactivo |
+| `browse [category]` | 📚 Browse **all** skills by category (26 catalog categories, paging, `--search`, `--json`); `sds` → `v` for the interactive browser | 📚 Explora **todas** las skills por categoría (26 categorías del catálogo, paginado, `--search`, `--json`); `sds` → `v` para el explorador interactivo |
+| `find [query]` | 🔎 Discover skills by category, agent, provider, or description (`--json`) | 🔎 Descubre skills por categoría, agente, proveedor o descripción (`--json`) |
+| `add <skill>` | 📦 Install a bundled skill to an agent target with a SHA-256 lock (`--agent`, `--dry-run`) | 📦 Instala una skill incluida en un agente con lock SHA-256 (`--agent`, `--dry-run`) |
+| `use <skill>` | ▶ Print a local skill as a ready-to-use prompt without installing it | ▶ Imprime una skill local como prompt listo para usar sin instalarla |
+| `check` | ✅ Detect missing or modified files tracked by `SKILLS-LOCK.json` | ✅ Detecta archivos faltantes o modificados registrados en `SKILLS-LOCK.json` |
 | `ui` | 🖱️ Interactive TUI Dashboard (Mouse support, fuzzy search, live preview) | 🖱️ Dashboard TUI interactivo (Soporte de ratón, búsqueda fuzzy, preview) |
 | `ask "<query>"` | 🤖 Local Semantic AI Assistant with RAG & streaming | 🤖 Asistente IA semántico local con RAG y streaming |
 | `why <skill>` | 🔍 Architectural justification & token breakdown | 🔍 Justificación arquitectónica y desglose de tokens |
 | `graph` | 🕸️ ASCII Dependency & synergy graph between skills | 🕸️ Grafo ASCII de dependencias y sinergias entre skills |
 | `benchmark` | ⚡ Latency & resolution throughput benchmark | ⚡ Benchmark de latencia de resolución y rendimiento |
 | `budget <tokens>`| 💰 Token budget optimizer for context windows | 💰 Optimizador de presupuesto de tokens para ventanas de contexto |
+| `runtime plan "<task>" --profile <profile>` | 🧠 Compile minimal skills, provider route, budget and ready context | 🧠 Compilar skills mínimos, ruta de proveedor, presupuesto y contexto listo |
+| `runtime doctor --json` | 🩺 Validate Runtime Core skills and configuration | 🩺 Validar skills y configuración del Runtime Core |
 | `auto-branch` | 🌿 Intent-based Git branch auto-generator | 🌿 Generador automático de ramas Git basado en intención |
 | `mode <profile>` | ⚙️ Switch execution profiles (`fast`, `deep`, `audit`, `budget`) | ⚙️ Conmutar perfiles de ejecución (`fast`, `deep`, `audit`, `budget`) |
 | `scan` | Deep scan of repo stack, frameworks & dependencies | Escaneo profundo del stack, frameworks y dependencias |
@@ -276,6 +282,9 @@ python scripts/superduper_cli.py graph --target tailwind-patterns
 # ⚡ Ejecutar benchmark de rendimiento
 python scripts/superduper_cli.py benchmark
 
+# 🧠 Preparar una ejecución multi-modelo con el mínimo contexto
+python scripts/superduper_cli.py runtime plan "revisa esta API y genera pruebas" --profile balanced
+
 # 💰 Ajustar skills a un presupuesto de 8,000 tokens
 python scripts/superduper_cli.py budget 8000
 ```
@@ -303,7 +312,7 @@ graph TD
 ```
 
 1. **Automatic Inspection / Socratic Interview** — detects config files (`package.json`, `requirements.txt`, `go.mod`, `pom.xml`, `build.gradle`, `Dockerfile`, `.github/workflows`).
-2. **Unconditional Core Load** — always injects the 27 infrastructure, quality & dynamic security skills (`caveman`, `ponytail`, `spec-kit`, `token-savings`, `harness`, `claude-mem`, `rtk`, `graphify`, `penetration-testing-with-strix`, etc.) before any other rule.
+2. **Unconditional Core Load** — always injects the 45 infrastructure, quality, security & runtime skills (`caveman`, `ponytail`, `spec-kit`, `token-savings`, `skill-pack-compiler`, `model-policy-router`, `evidence-grounding-gate`, etc.) before any other rule.
 3. **Manifest generation (`.agents/ACTIVE-SKILLS.json`)** — records project phase, key goals and exact local skill paths.
 4. **Mandatory read gate (`view_file`)** — no AI agent writes code without first reading each qualified skill's `SKILL.md`.
 
@@ -312,13 +321,13 @@ graph TD
 El **Orquestador de Agentes** evalúa la estructura de tu proyecto y realiza una **entrevista o escaneo automático** para determinar tus objetivos reales *antes* de permitir la generación de código (ver diagrama de arriba):
 
 1. **Inspección Automática / Entrevista Socrática** — detecta archivos de configuración (`package.json`, `requirements.txt`, `go.mod`, `pom.xml`, `build.gradle`, `Dockerfile`, `.github/workflows`).
-2. **Carga Incondicional Core** — inyecta siempre las 27 skills de infraestructura, calidad y seguridad dinámica (`caveman`, `ponytail`, `spec-kit`, `token-savings`, `harness`, `claude-mem`, `rtk`, `graphify`, `penetration-testing-with-strix`, etc.) antes que cualquier otra regla.
+2. **Carga Incondicional Core** — inyecta siempre las 45 skills de infraestructura, calidad, seguridad y runtime (`caveman`, `ponytail`, `spec-kit`, `token-savings`, `skill-pack-compiler`, `model-policy-router`, `evidence-grounding-gate`, etc.) antes que cualquier otra regla.
 3. **Generación del manifiesto (`.agents/ACTIVE-SKILLS.json`)** — registra la fase del proyecto, objetivos clave y rutas locales exactas.
 4. **Puerta de lectura obligatoria (`view_file`)** — ningún agente de IA escribe código sin leer antes el `SKILL.md` de cada skill cualificada.
 
 ### 🎨 Skill Categories · Categorías (EN + ES)
 
-SuperDuperSkills organizes its **20 categories** (see `docs/assets/categories-infographic.jpg`) into five fundamental groups:
+SuperDuperSkills organizes its **26 catalog categories** (see `docs/assets/categories-infographic.jpg`) into five fundamental groups:
 
 1. **Core Suite** — token-compression, YAGNI architecture, persistent memory, interactive architecture diagrams, autonomous dynamic pentesting (`usestrix/strix`).
 2. **Design & UI Craft (Anti-Slop)** — Emil Kowalski's design engineering (11 skills), Impeccable (23 commands), Taste framework, Apple HIG.
@@ -328,10 +337,15 @@ SuperDuperSkills organizes its **20 categories** (see `docs/assets/categories-in
 
 ---
 
-## 🆕 What's New in 6.0.7 · Novedades 6.0.7
+## 🆕 What's New in 6.1.0 · Novedades 6.1.0
 
-- 🇬🇧 All 27 core skills now ship inside `skills/` and work from the project: `agentmemory`, `memU`, `understand-anything`, `skills-cli` and `jev-agent` are bundled (the first three keep their upstream LICENSE; `jev-agent` is an original wrapper because upstream has no licence). Some need their upstream runtime installed (see each `SKILL.md`). Catalog: 3,572 skills.
-- 🇪🇸 Las 27 skills core ya viajan dentro de `skills/` y funcionan desde el proyecto: `agentmemory`, `memU`, `understand-anything`, `skills-cli` y `jev-agent` están incluidas (las tres primeras con su LICENSE upstream; `jev-agent` es un wrapper propio porque el upstream no tiene licencia). Algunas requieren instalar su runtime upstream (ver cada `SKILL.md`). Catálogo: 3.572 skills.
+- 🇬🇧 `performance-testing` now includes a Grafana k6 workflow for concurrent visitors, staged load, thresholds, browser tests and pre-launch validation.
+- 🇪🇸 `performance-testing` ahora incluye un workflow de Grafana k6 para visitas simultáneas, carga escalonada, thresholds, pruebas de navegador y validación antes del lanzamiento.
+- 🇬🇧 Core expanded to 45 skills with a provider-neutral Runtime Core for routing, budgets, context compilation, structured validation and evidence gates.
+- 🇪🇸 Core ampliado a 45 skills con Runtime Core provider-neutral para routing, presupuestos, compilación de contexto, validación estructurada y compuertas de evidencia.
+
+- 🇬🇧 All 45 core skills now ship inside `skills/` and work from the project. Some need their upstream runtime installed (see each `SKILL.md`). Catalog counts are regenerated from the bundled tree.
+- 🇪🇸 Las 45 skills core ya viajan dentro de `skills/` y funcionan desde el proyecto. Algunas requieren instalar su runtime upstream (ver cada `SKILL.md`). Los conteos del catálogo se regeneran desde el árbol incluido.
 
 ## ⚡ Core Always-First Suite · Suite Core Obligatoria
 
@@ -367,6 +381,24 @@ SuperDuperSkills organizes its **20 categories** (see `docs/assets/categories-in
 | 25 | `skills-cli` | Skill install/distribution ([vercel-labs/skills](https://github.com/vercel-labs/skills)) | Instalación/distribución de skills ([vercel-labs/skills](https://github.com/vercel-labs/skills)) |
 | 26 | `skill-inspector` | Pre-install security review of skills (NVIDIA [SkillSpector](https://github.com/NVIDIA/SkillSpector); bundled) | Revisión de seguridad de skills antes de instalar (NVIDIA [SkillSpector](https://github.com/NVIDIA/SkillSpector); incluido) |
 | 27 | `using-superpowers` (+ `obra-superpowers-*`) | Process discipline: brainstorming, systematic debugging, verification ([obra/superpowers](https://github.com/obra/superpowers); bundled) | Disciplina de proceso: brainstorming, debugging sistemático, verificación ([obra/superpowers](https://github.com/obra/superpowers); incluido) |
+| 28 | `agent-skill-validator` | Validate Agent Skills format before publication | Validación del formato Agent Skills antes de publicar |
+| 29 | `agent-supply-chain` | Audit integrity and provenance of external skills and dependencies | Auditoría de integridad y procedencia de skills y dependencias |
+| 30 | `ai-regression-testing` | Detect behavior regressions in AI-assisted workflows | Detección de regresiones en workflows asistidos por IA |
+| 31 | `mcp-builder` | Design safe MCP servers and tool contracts | Diseño de servidores MCP y contratos de herramientas |
+| 32 | `verification-before-completion` | Require observable evidence before claiming completion | Exigir evidencia observable antes de declarar terminado |
+| 33 | `agent-evaluation` | Reproducible quality, safety, cost and regression evaluations | Evaluaciones reproducibles de calidad, seguridad, coste y regresión |
+| 34 | `agent-observability` | Trace agent runs, tools, latency, cost and outcomes with redaction | Trazabilidad de ejecuciones, herramientas, latencia, coste y resultados |
+| 35 | `skill-security-review` | Review SKILL.md packages before install, bundle or publication | Auditar paquetes SKILL.md antes de instalar, incluir o publicar |
+| 36 | `mcp-security-review` | Review MCP permissions, contracts, transport and approval gates | Revisar permisos, contratos, transporte y compuertas MCP |
+| 37 | `release-readiness` | Risk-based release gate with evidence, rollback and ownership | Gate de release basado en evidencia, rollback y responsables |
+| 38 | `skill-routing-contract` | Explicit activation, input, output and conflict contract | Contrato explícito de activación, entradas, salidas y conflictos |
+| 39 | `skill-pack-compiler` | Compile the minimum skill/context pack per task | Compilar el paquete mínimo de skills y contexto por tarea |
+| 40 | `provider-capability-registry` | Verified model/provider capability matrix | Matriz verificable de capacidades de modelos/proveedores |
+| 41 | `model-policy-router` | Route by capability, quality, privacy, cost and latency | Enrutamiento por capacidad, calidad, privacidad, coste y latencia |
+| 42 | `budget-aware-execution` | Budget tokens, tools, retries and escalation | Presupuestar tokens, herramientas, reintentos y escalamiento |
+| 43 | `context-relevance-pruner` | Prune context while preserving constraints and evidence | Podar contexto preservando restricciones y evidencia |
+| 44 | `structured-output-repair` | Validate and repair structured outputs with bounded retries | Validar y reparar salidas estructuradas con reintentos limitados |
+| 45 | `evidence-grounding-gate` | Require evidence before claiming quality or certainty | Exigir evidencia antes de declarar calidad o certeza |
 
 > Full operating details live in [`AGENTS.md`](AGENTS.md) · Los detalles operativos completos viven en [`AGENTS.md`](AGENTS.md).
 
@@ -379,8 +411,10 @@ SuperDuperSkills organizes its **20 categories** (see `docs/assets/categories-in
 | [`AGENTS.md`](AGENTS.md) | Mandatory agent protocol | Protocolo obligatorio para agentes |
 | [`SKILLS-INDEX.md`](SKILLS-INDEX.md) | Full deduplicated catalog index | Índice completo del catálogo |
 | [`UNIFIED-KNOWLEDGE.md`](UNIFIED-KNOWLEDGE.md) | Unified taxonomy & merge map | Taxonomía unificada y merge map |
+| [`docs/TREND-RADAR-2026.md`](docs/TREND-RADAR-2026.md) | 15 prioritized candidates per category | 15 candidatos priorizados por categoría |
 | [`skills-inventory.md`](skills-inventory.md) | Inventory by source repo | Inventario por repo de origen |
 | [`docs/CORE-EXECUTION-SUITE.md`](docs/CORE-EXECUTION-SUITE.md) | Execution-suite details | Detalles de la suite de ejecución |
+| [`docs/RUNTIME-CORE-V1.md`](docs/RUNTIME-CORE-V1.md) | Provider-neutral runtime, profiles and CLI | Runtime provider-neutral, perfiles y CLI |
 | [`docs/STACK-BASED-SKILL-SELECTION.md`](docs/STACK-BASED-SKILL-SELECTION.md) | Stack-based selection guide | Guía de selección por stack |
 | [`docs/SEO-AUDIT.md`](docs/SEO-AUDIT.md) | Site SEO audit notes | Notas de auditoría SEO del sitio |
 | [`CHANGELOG.md`](CHANGELOG.md) | Version history (ES/EN) | Historial de versiones (ES/EN) |

@@ -1,0 +1,213 @@
+schema_version: "1.0"
+kind: runtime_profiles
+description: >-
+  Portable user-facing profiles for Runtime Core v1. Values are policy inputs,
+  not provider credentials. Provider-specific details belong in providers.yaml.
+
+default_profile: balanced
+
+merge_order:
+  - defaults
+  - selected_profile
+  - hard_policies
+  - provider_capabilities
+  - explicit_task_overrides
+
+defaults:
+  language: auto
+  output_format: markdown
+  routing_strategy: capability_first
+  allow_model_fallback: true
+  allow_semantic_cache: true
+  require_structured_validation: true
+  require_evidence_for_claims: false
+  max_skill_pack_size: 5
+
+profiles:
+  fast:
+    description: Minimize latency and context while preserving required validations.
+    objectives:
+      quality: medium
+      latency: very_low
+      cost: low
+    budget:
+      max_input_tokens: 6000
+      max_output_tokens: 1200
+      max_total_tokens: 7200
+      max_tool_calls: 3
+      max_retries: 1
+    routing:
+      preferred_tier: economy
+      max_candidates: 2
+      allow_fallback: true
+      fallback_after: [timeout, rate_limit, unavailable]
+    context:
+      prune_irrelevant: true
+      preserve_sections: [requirements, constraints, evidence, decisions]
+      max_reference_topics: 2
+    cache:
+      semantic: true
+      prefix: true
+      ttl_seconds: 900
+    quality_gates:
+      schema: required
+      evidence: when_requested
+      human_approval_for_side_effects: true
+
+  balanced:
+    description: Balance quality, cost, latency, and verification for general work.
+    objectives:
+      quality: high
+      latency: medium
+      cost: medium
+    budget:
+      max_input_tokens: 12000
+      max_output_tokens: 2400
+      max_total_tokens: 14400
+      max_tool_calls: 6
+      max_retries: 2
+    routing:
+      preferred_tier: standard
+      max_candidates: 4
+      allow_fallback: true
+      fallback_after: [timeout, rate_limit, unavailable, capability_mismatch]
+    context:
+      prune_irrelevant: true
+      preserve_sections: [requirements, constraints, evidence, decisions, recent_results]
+      max_reference_topics: 4
+    cache:
+      semantic: true
+      prefix: true
+      ttl_seconds: 3600
+    quality_gates:
+      schema: required
+      evidence: required_for_external_claims
+      human_approval_for_side_effects: true
+
+  quality:
+    description: Prefer verified quality and grounded results over speed or cost.
+    objectives:
+      quality: very_high
+      latency: medium
+      cost: high
+    budget:
+      max_input_tokens: 24000
+      max_output_tokens: 5000
+      max_total_tokens: 29000
+      max_tool_calls: 10
+      max_retries: 3
+    routing:
+      preferred_tier: premium
+      max_candidates: 6
+      allow_fallback: true
+      require_capability_match: true
+      allow_cross_model_review: true
+    context:
+      prune_irrelevant: true
+      preserve_sections: [requirements, constraints, evidence, decisions, recent_results, failures]
+      max_reference_topics: 8
+    cache:
+      semantic: false
+      prefix: true
+      ttl_seconds: 1800
+    quality_gates:
+      schema: required
+      evidence: required_for_claims
+      regression_check: when_baseline_exists
+      human_approval_for_side_effects: true
+
+  private:
+    description: Keep sensitive work local or within explicitly approved residency boundaries.
+    objectives:
+      quality: high
+      latency: medium
+      cost: medium
+    budget:
+      max_input_tokens: 12000
+      max_output_tokens: 2400
+      max_total_tokens: 14400
+      max_tool_calls: 4
+      max_retries: 1
+    routing:
+      preferred_tier: approved_private
+      max_candidates: 3
+      allow_fallback: false
+      require_declared_residency: true
+    context:
+      prune_irrelevant: true
+      redact_sensitive_values: true
+      preserve_sections: [requirements, constraints, evidence, decisions]
+      max_reference_topics: 3
+    cache:
+      semantic: false
+      prefix: false
+      ttl_seconds: 0
+    quality_gates:
+      schema: required
+      evidence: required_for_external_claims
+      privacy_review: required
+      human_approval_for_side_effects: true
+
+  offline:
+    description: Use only verified local endpoints with network access disabled.
+    objectives:
+      quality: medium_high
+      latency: medium
+      cost: local_compute
+    budget:
+      max_input_tokens: 12000
+      max_output_tokens: 2400
+      max_total_tokens: 14400
+      max_tool_calls: 4
+      max_retries: 1
+    routing:
+      preferred_tier: approved_local
+      max_candidates: 2
+      allow_fallback: true
+      require_local: true
+      disable_network: true
+      require_declared_residency: true
+    context:
+      prune_irrelevant: true
+      redact_sensitive_values: true
+      preserve_sections: [requirements, constraints, evidence, decisions]
+      max_reference_topics: 3
+    cache:
+      semantic: false
+      prefix: false
+      ttl_seconds: 0
+    quality_gates:
+      schema: required
+      evidence: required_for_external_claims
+      privacy_review: required
+      human_approval_for_side_effects: true
+
+  low-cost:
+    description: Minimize total task cost while escalating only on a failed gate.
+    objectives:
+      quality: medium_high
+      latency: medium
+      cost: very_low
+    budget:
+      max_input_tokens: 8000
+      max_output_tokens: 1800
+      max_total_tokens: 9800
+      max_tool_calls: 4
+      max_retries: 1
+    routing:
+      preferred_tier: economy
+      max_candidates: 3
+      allow_fallback: true
+      escalate_on: [schema_failure, evidence_failure, task_failure]
+    context:
+      prune_irrelevant: true
+      preserve_sections: [requirements, constraints, evidence, decisions]
+      max_reference_topics: 3
+    cache:
+      semantic: true
+      prefix: true
+      ttl_seconds: 1800
+    quality_gates:
+      schema: required
+      evidence: required_for_external_claims
+      human_approval_for_side_effects: true

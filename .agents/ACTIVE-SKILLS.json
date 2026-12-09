@@ -198,7 +198,210 @@
       "mandatory_view": true
     },
     {
-      "name": "owasp-top10",
+      "name": "agent-skill-validator",
+      "category": "CORE",
+      "reason": "Valida formato, activación y calidad mínima antes de publicar una skill",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "agent-supply-chain",
+      "category": "CORE",
+      "reason": "Audita integridad y procedencia de skills, plugins y dependencias externas",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "ai-regression-testing",
+      "category": "CORE",
+      "reason": "Detecta regresiones de comportamiento en workflows asistidos por IA",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "mcp-builder",
+      "category": "CORE",
+      "reason": "Diseña servidores MCP con contratos de herramientas seguros y útiles",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "verification-before-completion",
+      "category": "CORE",
+      "reason": "Exige evidencia verificable antes de declarar una tarea terminada",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "agent-evaluation",
+      "category": "CORE",
+      "reason": "Evalúa calidad, seguridad, coste y regresiones de agentes",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "agent-observability",
+      "category": "CORE",
+      "reason": "Traza ejecuciones, herramientas, latencia y coste con redacción",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "skill-security-review",
+      "category": "CORE",
+      "reason": "Audita skills antes de instalar, empaquetar o publicar",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "mcp-security-review",
+      "category": "CORE",
+      "reason": "Revisa permisos, contratos y fronteras de confianza MCP",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "release-readiness",
+      "category": "CORE",
+      "reason": "Aplica una compuerta de release basada en evidencia y riesgo",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "skill-routing-contract",
+      "category": "CORE",
+      "reason": "Contrato explícito de activación, entradas, salidas y conflictos",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "skill-pack-compiler",
+      "category": "CORE",
+      "reason": "Compila el paquete mínimo de skills y contexto por tarea",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "provider-capability-registry",
+      "category": "CORE",
+      "reason": "Matriz verificable de capacidades multi-proveedor",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "model-policy-router",
+      "category": "CORE",
+      "reason": "Enrutamiento por capacidad, calidad, privacidad, coste y latencia",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "budget-aware-execution",
+      "category": "CORE",
+      "reason": "Presupuesto de tokens, herramientas, coste y escalamiento",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "context-relevance-pruner",
+      "category": "CORE",
+      "reason": "Poda de contexto preservando restricciones y evidencia",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "structured-output-repair",
+      "category": "CORE",
+      "reason": "Validación y reparación limitada de salidas estructuradas",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "evidence-grounding-gate",
+      "category": "CORE",
+      "reason": "Compuerta de evidencia antes de declarar calidad o certeza",
+      "is_core": true,
+      "mandatory_view": true
+    },
+    {
+      "name": "provider-adapter-normalizer",
+      "category": "RUNTIME_PROVIDER",
+      "reason": "Traduce contratos neutrales a protocolos de proveedores sin pérdida silenciosa",
+      "is_core": false,
+      "mandatory_view": true
+    },
+    {
+      "name": "model-fallback-cascade",
+      "category": "RUNTIME_PROVIDER",
+      "reason": "Fallback seguro con idempotencia, circuit breaker y límites",
+      "is_core": false,
+      "mandatory_view": true
+    },
+    {
+      "name": "provider-health-monitor",
+      "category": "RUNTIME_PROVIDER",
+      "reason": "Salud operativa, latencia, errores, rate limits y cambios de API",
+      "is_core": false,
+      "mandatory_view": true
+    },
+    {
+      "name": "local-model-fallback",
+      "category": "RUNTIME_PROVIDER",
+      "reason": "Fallback local para privacidad, residencia, coste y disponibilidad",
+      "is_core": false,
+      "mandatory_view": true
+    },
+    {
+      "name": "prefix-cache-optimizer",
+      "category": "TOKEN_RUNTIME",
+      "reason": "Ordena contexto estable para mejorar reutilización de prefijos y caché",
+      "is_core": false,
+      "mandatory_view": true
+    },
+    {
+      "name": "semantic-cache-policy",
+      "category": "TOKEN_RUNTIME",
+      "reason": "Decide cuándo reutilizar respuestas con hash, TTL y límites de privacidad",
+      "is_core": false,
+      "mandatory_view": true
+    },
+    {
+      "name": "tool-call-minimizer",
+      "category": "TOKEN_RUNTIME",
+      "reason": "Reduce llamadas de herramientas mediante agrupación, gating y no-op",
+      "is_core": false,
+      "mandatory_view": true
+    },
+    {
+      "name": "multilingual-equivalence",
+      "category": "QUALITY_RUNTIME",
+      "reason": "Verifica preservación semántica entre español, inglés y chino",
+      "is_core": false,
+      "mandatory_view": true
+    },
+    {
+      "name": "cost-quality-benchmark",
+      "category": "QUALITY_RUNTIME",
+      "reason": "Mide coste, tokens, latencia y calidad por ruta y proveedor",
+      "is_core": false,
+      "mandatory_view": true
+    },
+    {
+      "name": "trace-replay-regression",
+      "category": "QUALITY_RUNTIME",
+      "reason": "Reproduce trazas y detecta regresiones de routing, calidad y seguridad",
+      "is_core": false,
+      "mandatory_view": true
+    },
+    {
+      "name": "config-profile-manager",
+      "category": "RUNTIME_CONFIG",
+      "reason": "Valida y compila perfiles fast, balanced, quality, private y low-cost",
+      "is_core": false,
+      "mandatory_view": true
+    },
+    {
+      "name": "owasp-security",
       "category": "MODE_HARDEN",
       "reason": "Verificación exhaustiva de OWASP Top 10:2025",
       "is_core": false,
@@ -212,14 +415,14 @@
       "mandatory_view": true
     },
     {
-      "name": "security-auditor",
+      "name": "secure-code-guardian",
       "category": "MODE_HARDEN",
       "reason": "Auditoría estricta de código y sanitización de inputs",
       "is_core": false,
       "mandatory_view": true
     },
     {
-      "name": "secret-scanner",
+      "name": "secret-scanning",
       "category": "MODE_HARDEN",
       "reason": "Detección y prevención de fuga de API keys",
       "is_core": false,
@@ -233,7 +436,7 @@
       "mandatory_view": true
     },
     {
-      "name": "performance-benchmarking",
+      "name": "performance-testing",
       "category": "MODE_HARDEN",
       "reason": "Métricas de estrés, carga y profiling",
       "is_core": false,

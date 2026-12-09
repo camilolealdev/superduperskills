@@ -4,12 +4,30 @@
 > Organized by domain for easy reference.
 
 > **Nota de vigencia:** este documento fue curado a mano sobre una foto de **402** skills.
-> El repo ahora bundlea **3,300+** skills (ver [`SKILLS-INDEX.md`](SKILLS-INDEX.md), regenerado
+> El repo ahora bundlea **3,600+** skills (ver [`SKILLS-INDEX.md`](SKILLS-INDEX.md), regenerado
 > por `scripts/build_index.py`). Las tablas de abajo siguen siendo útiles como mapa narrativo por
 > dominio, pero para el conteo/listado exacto y actualizado usa `SKILLS-INDEX.md`.
 >
 > **Fuentes incorporadas:** `emilkowalski/skills` (14 skills de motion/diseño),
 > `NVIDIA/skillspector` (`skill-inspector`), `Hainrixz/all-deploy` (`all-deploy`, `publish-website`).
+
+---
+
+## Actualización 2026 — Portal Radar
+
+Se añadieron 15 skills locales originales después de revisar GitHub, skills.sh/Skills CLI, Anthropic, directorios curados y Product Hunt. Son wrappers de workflow; no redistribuyen contenido externo. La tabla de decisión y enlaces de origen está en [`docs/SKILL-PORTAL-AUDIT-2026.md`](docs/SKILL-PORTAL-AUDIT-2026.md).
+
+| Categoría | Skills |
+|---|---|
+| AI_AGENTS | `agent-evaluation`, `agent-observability`, `agent-incident-review` |
+| SECURITY_OWASP | `skill-security-review`, `mcp-security-review`, `agent-threat-model` |
+| TESTING_QA | `pairwise-test-generation`, `api-contract-fuzzing`, `release-readiness` |
+| ENGINEERING_PRACTICES | `repo-forensics`, `claims-audit`, `dependency-risk-audit` |
+| MARKETING_GROWTH | `launch-experiment`, `competitor-signal-audit`, `marketplace-readiness` |
+| RUNTIME_CORE | `skill-routing-contract`, `skill-pack-compiler`, `provider-capability-registry`, `model-policy-router`, `budget-aware-execution`, `context-relevance-pruner`, `structured-output-repair`, `evidence-grounding-gate` |
+| RUNTIME_PROVIDER | `config-profile-manager`, `provider-adapter-normalizer`, `model-fallback-cascade`, `provider-health-monitor`, `local-model-fallback` |
+| RUNTIME_TOKEN | `prefix-cache-optimizer`, `semantic-cache-policy`, `tool-call-minimizer` |
+| RUNTIME_QUALITY | `multilingual-equivalence`, `cost-quality-benchmark`, `trace-replay-regression` |
 
 ---
 

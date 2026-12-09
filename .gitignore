@@ -33,6 +33,10 @@
 !.github/**
 !scripts/
 !scripts/**
+!config/
+!config/**
+!tests/
+!tests/**
 !.agents/
 !.agents/**
 !.cursor/
@@ -41,6 +45,7 @@
 !web/**
 !vercel.json
 !package.json
+!package-lock.json
 !bin/
 !bin/**
 !completions/

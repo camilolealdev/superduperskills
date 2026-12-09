@@ -82,10 +82,14 @@ web/                        # Constructor de sitios con assets de Forkads (/web)
 token-savings/              # Confirma skills relevantes antes de trabajar (ahorro de tokens)
 ```
 
-## Core Always-First Suite (27)
+## Core Always-First Suite (45)
 
-Cargar primero: `caveman`, `ponytail`, `spec-kit`, `token-savings`, `harness`, `claude-mem`, `rtk`, `graphify`, `archify`, `skill-seekers`, `skill-vault`, `all-deploy`, `context-mode`, `aprende-skill`, `agentshield`, `modo-tdah`, `agentic-awesome-skills`, `gsd-core`, `i-have-adhd`, `penetration-testing-with-strix`, `jev-agent`, `agentmemory`, `memU`, `understand-anything`, `skills-cli`, `skill-inspector`, `using-superpowers` (obra/superpowers).
-Todas incluidas en `skills/` (`jev-agent` es un wrapper original: upstream sin licencia; `agentmemory`/`memU`/`understand-anything` traen su LICENSE y requieren instalar su runtime upstream). `agentmemory`/`memU`/`understand-anything` complementan, no reemplazan, `claude-mem`/`graphify`/`context-mode`. Detalle: `docs/CORE-EXECUTION-SUITE.md`.
+Cargar primero: `caveman`, `ponytail`, `spec-kit`, `token-savings`, `harness`, `claude-mem`, `rtk`, `graphify`, `archify`, `skill-seekers`, `skill-vault`, `all-deploy`, `context-mode`, `aprende-skill`, `agentshield`, `modo-tdah`, `agentic-awesome-skills`, `gsd-core`, `i-have-adhd`, `penetration-testing-with-strix`, `jev-agent`, `agentmemory`, `memU`, `understand-anything`, `skills-cli`, `skill-inspector`, `using-superpowers`, `agent-skill-validator`, `agent-supply-chain`, `ai-regression-testing`, `mcp-builder`, `verification-before-completion`, `agent-evaluation`, `agent-observability`, `skill-security-review`, `mcp-security-review`, `release-readiness`, `skill-routing-contract`, `skill-pack-compiler`, `provider-capability-registry`, `model-policy-router`, `budget-aware-execution`, `context-relevance-pruner`, `structured-output-repair`, `evidence-grounding-gate`.
+Todas incluidas en `skills/` (`jev-agent` es un wrapper original: upstream sin licencia; `agentmemory`/`memU`/`understand-anything` traen su LICENSE y requieren instalar su runtime upstream). `agentmemory`/`memU`/`understand-anything` complementan, no reemplazan, `claude-mem`/`graphify`/`context-mode`. Las cinco incorporaciones nuevas al core son wrappers locales originales basados en señales públicas; no copian contenido externo. Detalle: `docs/CORE-EXECUTION-SUITE.md`.
+
+## Actualización de portales 2026
+
+La revisión de GitHub, skills.sh/Skills CLI, repositorios oficiales de Anthropic, directorios comunitarios y lanzamientos de Product Hunt añadió 15 skills locales originales, agrupadas en cinco categorías. La matriz, procedencia, licencia y decisión de incorporación viven en `docs/SKILL-PORTAL-AUDIT-2026.md`.
 
 ## Comando para cargar skills
 
