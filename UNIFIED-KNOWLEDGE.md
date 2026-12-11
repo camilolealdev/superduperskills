@@ -27,6 +27,17 @@ Las 15 skills nuevas son wrappers locales originales, inspirados por señales de
 
 El core sube de 37 a 45 con el Runtime Core provider-neutral: `skill-routing-contract`, `skill-pack-compiler`, `provider-capability-registry`, `model-policy-router`, `budget-aware-execution`, `context-relevance-pruner`, `structured-output-repair` y `evidence-grounding-gate`. Las skills operativas bajo demanda son `config-profile-manager`, `provider-adapter-normalizer`, `model-fallback-cascade`, `provider-health-monitor`, `local-model-fallback`, `prefix-cache-optimizer`, `semantic-cache-policy`, `tool-call-minimizer`, `multilingual-equivalence`, `cost-quality-benchmark` y `trace-replay-regression`. Ver la [auditoría de portales](docs/SKILL-PORTAL-AUDIT-2026.md) y [Runtime Core v1](docs/RUNTIME-CORE-V1.md) para procedencia y criterios.
 
+### Cierre de brechas creativas y de procedencia — 2026-12-11
+
+| Área | Entrada recomendada | Qué resuelve |
+|---|---|---|
+| `CREATIVE_3D` | `blender-skills` + lanes Blender | Router de 28 capacidades, ejecución headless, producción, export, pipeline y QA sin hacer Blender obligatorio |
+| `INTERACTIVE_EXPLAINERS` | `interactive-explainer` + Anatomy | Modelo único para visual, movimiento, readout, accesibilidad y exportación; incluye anatomía educativa con límites clínicos |
+| `VIDEO_ANIMATION` | `remotion-version-router` + `remotion-skill-sync` | Selección específica, detección de package/lockfile, compatibilidad y plan de instalación auditable |
+| `MARKETING_GROWTH` | `marketing-guide-registry` + `marketing-skill-versioning` + `marketing-skill-traceability` | Fuentes, aliases, freshness, drift, evidencia y recibos redacted por ejecución |
+
+Estas entradas son especializadas y bajo demanda. La procedencia externa se conserva como señal y URL; el contenido local es original y no equivale automáticamente al upstream.
+
 ---
 
 ## Mapa de Duplicados

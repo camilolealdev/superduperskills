@@ -1,0 +1,20 @@
+schema_version: "1.0"
+kind: marketing_skill_sources
+source:
+  repository: https://github.com/coreyhaines31/marketingskills
+  observed_ref: main
+  source_policy: metadata-only
+  copied_content: false
+  version_file: VERSIONS.md
+known_upstream_only:
+  - attribution
+  - conversion-tracking
+  - link-building
+  - marketing-council
+  - marketing-loops
+  - marketing-plan
+  - offers
+  - reverse-engineer-marketing
+local_name_match_policy: unverified-until-commit-and-hash
+statuses: [up-to-date, behind, diverged, local-only, upstream-only, unverified, deprecated, blocked]
+

@@ -1,0 +1,16 @@
+schema_version: "1.0"
+kind: marketing_skill_aliases
+precedence:
+  - .agents/product-marketing.md
+  - .Codex/product-marketing-context.md
+  - product-marketing-context.md
+aliases:
+  ab-test-setup: ab-testing
+  analytics-tracking: analytics
+  aso-audit: aso
+  email-sequence: emails
+  launch-strategy: launch
+  pricing-strategy: pricing
+  schema-markup: schema
+  social-content: social
+

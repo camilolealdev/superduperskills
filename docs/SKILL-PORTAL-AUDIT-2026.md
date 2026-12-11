@@ -75,3 +75,16 @@ La siguiente lista se contrastó contra el catálogo local antes de incorporar c
 | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Parcial: hay skills de marketing con nombres coincidentes | Falta un mapa de versiones y sus guías de integración; no asumir que coincidencia de nombre equivale a igualdad de contenido. |
 
 Decisión: los packs no cubiertos quedan como candidatos de la próxima ola. La versión actual prioriza procedencia, lock/hash, filtros y auditoría para poder incorporarlos de forma reproducible y segura.
+
+## Cierre de brechas — 2026-12-11
+
+La siguiente ampliación resuelve las cuatro brechas priorizadas sin copiar contenido de terceros:
+
+| Fuente | Resolución local | Estado |
+|---|---|---|
+| [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills) | 18 lanes locales: router de 28 capacidades, CLI/headless, producción, exportación, pipeline, QA y recetas; categoría `CREATIVE_3D` | Cubierta como capa original; Blender y MCP siguen siendo opcionales |
+| [Anatomy](https://skills.wheresryan.sh/anatomy) | `INTERACTIVE_EXPLAINERS` con modelo determinista, SVG/WebGL opcional, accesibilidad, auditoría, anatomía educativa y exportación imprimible | Cubierta como categoría nueva; sin figuras ni texto redistribuido |
+| [Remotion Skills](https://github.com/remotion-dev/remotion/blob/main/packages/skills/README.md) | Registro de 14 skills oficiales, dos extensiones locales, router de versión/lockfile, estados de compatibilidad y plan de instalación sin side effect | Cubierta; `remotion-elements` y `remotion-license` añadidas |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Registro de fuentes/aliases/guías, auditoría de freshness/secretos, versionado conservador y trace redacted por ejecución | Cubierta como gobernanza metadata-only; coincidencias nominales siguen `unverified` |
+
+Los nuevos paquetes no entran en el Core Always-First de 45 skills. Se cargan bajo demanda para no aumentar el coste de contexto. El paquete npm incluye selectivamente estas capas de integración, no los 3.600+ documentos completos.

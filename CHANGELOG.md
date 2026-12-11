@@ -6,6 +6,11 @@ All notable changes to SuperDuperSkills are documented here.
 
 ### Added
 
+- Portal gap closure for Blender/3D workflows, interactive explainers/anatomy visualization, Remotion routing and marketing-skill governance. The additions are local original bridges with provenance and licensing metadata; upstream content is not copied.
+- 18 Blender-oriented skills with CLI/version detection, scene/modeling/material/animation/render/export lanes, pipeline guidance and QA gates.
+- 10 interactive-explainer skills, including anatomy education, deterministic visual mechanisms, WebGL/SVG fallbacks, accessibility contracts, audits and printable exports.
+- Offline-first `scripts/remotion_router.py` plus Remotion registry/configuration for version-aware routing, compatibility checks, install plans and drift checks.
+- Marketing source/alias/guide registries, conservative upstream-version reporting and redacted trace receipts for reproducible marketing workflows.
 - Runtime Core v1: deterministic skill discovery, context compilation, provider capability checks, privacy-aware routing, budget controls, fallback planning, structured-output repair and evidence gates.
 - Nineteen provider-neutral Runtime Core skills, including routing, cost/token optimization, quality validation and regression tooling.
 - Configurable profiles in `config/profiles.yaml`, hard policies in `config/policies.yaml` and provider declarations in `config/providers.yaml`.
@@ -20,7 +25,7 @@ All notable changes to SuperDuperSkills are documented here.
 - Core execution suite expanded from 37 to 45 invariant skills; active manifest now contains 62 skills.
 - NPM packaging now ships Runtime Core configuration and includes a standard `npm test` command.
 - Documentation, catalog metadata and package metadata now target the 6.1.0 release.
-- README, site onboarding and release checks are aligned to 26 catalog categories and 45 core skills.
+- README, site onboarding and release checks are aligned to 28 catalog categories and 45 core skills.
 
 ### Verification
 

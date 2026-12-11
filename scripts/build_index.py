@@ -117,6 +117,42 @@ GITHUB_URLS = {
     'claims-audit': 'https://github.com/khasky/awesome-agent-skills',
     'dependency-risk-audit': 'https://github.com/thirtysix/awesome-agent-skills',
     'marketplace-readiness': 'https://github.com/skillmds/skillmd',
+    # === 2026 portal audit: original local bridges ===
+    'blender-skills': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-cli': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-qa': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-scene-setup': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-modeling': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-sculpt-retopology': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-uv-materials': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-texture-baking': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-geometry-nodes': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-character-animation': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-clothing-hair': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-lookdev-render': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-environment-simulation': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-export-optimization': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-asset-qa': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-pipeline': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-addon-development': 'https://github.com/EL4CTEO/blender-skills',
+    'blender-workflow-recipes': 'https://github.com/EL4CTEO/blender-skills',
+    'anatomy-visualization': 'https://skills.wheresryan.sh/anatomy',
+    'anatomy-explainer': 'https://skills.wheresryan.sh/anatomy',
+    'interactive-explainer': 'https://skills.wheresryan.sh/anatomy',
+    'visual-mechanism-planner': 'https://skills.wheresryan.sh/anatomy',
+    'interactive-model-builder': 'https://skills.wheresryan.sh/anatomy',
+    'svg-explainer-craft': 'https://skills.wheresryan.sh/anatomy',
+    'webgl-explainer-layer': 'https://skills.wheresryan.sh/anatomy',
+    'interaction-accessibility-contract': 'https://skills.wheresryan.sh/anatomy',
+    'visual-explainer-audit': 'https://skills.wheresryan.sh/anatomy',
+    'printable-explainer-export': 'https://skills.wheresryan.sh/anatomy',
+    'remotion-version-router': 'https://github.com/remotion-dev/remotion/blob/main/packages/skills/README.md',
+    'remotion-skill-sync': 'https://github.com/remotion-dev/remotion/blob/main/packages/skills/README.md',
+    'remotion-elements': 'https://github.com/remotion-dev/remotion/blob/main/packages/skills/README.md',
+    'remotion-license': 'https://github.com/remotion-dev/remotion/blob/main/packages/skills/README.md',
+    'marketing-guide-registry': 'https://github.com/coreyhaines31/marketingskills',
+    'marketing-skill-versioning': 'https://github.com/coreyhaines31/marketingskills',
+    'marketing-skill-traceability': 'https://github.com/coreyhaines31/marketingskills',
 }
 
 # Load skill-lock.json for agents GitHub URLs
@@ -326,7 +362,9 @@ sorted_skills = sorted(skills.values(), key=lambda x: x['name'].lower())
 
 CATEGORIES = [
     (r'^(ab-testing|ad-creative|ads|analytics|aso|churn-prevention|co-marketing|community-marketing|cro|customer-research|emails?|free-tools|image|launch|lead-magnet|marketing-|onboarding|paywalls|popups?|pricing|product-marketing|referrals?|signup|ai-seo|app-store-optimization|paid-ads|page-cro|form-cro|paywall-upgrade-cro|^promote$|scorecard-marketing|serp-analysis|^social$|social-content|x-twitter-growth|youtube-full|substack-expert|webinar-marketing|geo-optimization|meta-tags-optimizer|local-seo-manager|directory-submissions|campaign-analytics|intl-expansion|rfp-responder|contract-and-proposal-writer|market-research|storybrand-messaging|made-to-stick|one-page-marketing|obviously-awesome|monetizing-innovation|jobs-to-be-done|hundred-million-offers|predictable-revenue|influence-psychology|cold-start-problem|^contagious$|blue-ocean-strategy|good-strategy-bad-strategy|lean-analytics|lean-startup|inspired-product|continuous-discovery|mom-test|negotiation)', 'Marketing & Growth'),
-    (r'^(video|hyperframes|gsap|waapi|animejs|lottie|three|css-animations|remotion-to-hyperframes|walkthrough-video|website-to-hyperframes|hyperframes-)', 'Video & Animation'),
+    (r'^(anatomy-|interactive-explainer|visual-mechanism-planner|interactive-model-builder|svg-explainer-craft|webgl-explainer-layer|interaction-accessibility-contract|visual-explainer-audit|printable-explainer-export)', 'Interactive Explainers'),
+    (r'^(blender-|blender$)', 'Creative 3D & Blender'),
+    (r'^(video|hyperframes|remotion|gsap|waapi|animejs|lottie|three|css-animations|remotion-to-hyperframes|walkthrough-video|website-to-hyperframes|hyperframes-)', 'Video & Animation'),
     (r'^(break-ui|mobile-native|apple-design|pick-ui-library|ask-sonner|animation-vocabulary|emil-design-eng|frontend-design|design|design-taste|ui-ux|banner|brand|slides|ckm:|teach-impeccable|quieter|bolder|polish|overdrive|optimize|normalize|harden|extract|distill|delight|critique|colorize|clarify|arrange|animate|adapt|audit|typeset|onboard|color-palette|icon-set|favicon|design-system|design-review|landing-page|product-showcase|impeccable|taste-|brandkit|imagegen-|a11y-|high-end-visual|minimalist-ui|industrial-brutalist|stitch-design|ponytail|awesome-design-md|baseline-ui|canvas-design|create-design-md|drawio-skill|excalidraw-diagram|fixing-accessibility|fixing-metadata|fixing-motion-performance|frontend-dev-guidelines|frontend-ui-engineering|gpt-taste|hooked-ux|improve-ui|ios-hig-design|apple-hig-expert|^landing$|microinteractions|migrate-design-system|mermaidjs|refactoring-ui|responsiveness-check|shadcn-ui|steve-jobs-design-review|^tailwind|theme-factory|top-design|ui-design-system|ui-skills-root|ui-styling|ultimate-design-system-master|ux-audit|ux-heuristics|ux-researcher-designer|ux-writing|vercel-react-best-practices|web-artifacts-builder|web-design-guidelines|web-typography|astro|^aesthetic$|apply-aesthetic|clone-website)', 'Design & UX'),
     (r'^(write-swift|python-pro|rust-engineer|golang-pro|csharp|dotnet|java-architect|spring-boot|springboot|nestjs|nextjs|react|vue|angular|flutter|swift|kotlin|php-pro|typescript-pro|javascript-pro|nodejs|fastapi|django|laravel|rails|sql-pro|pandas|database-optimizer|postgres|microservices|api-designer|graphql|websocket|backend|fullstack|code-reviewer|debugging|test-master|spec-miner|legacy-modernizer|architecture-designer|feature-forge|cli-developer|chaos-engineer|embedded-systems|game-developer|rag-architect|ml-pipeline|fine-tuning|prompt-engineer|mcp-developer|playwright-expert|atlassian-mcp|fastapi-expert|api-|code-|cicd|ci-cd|browser-testing|frontend-engineering|fullstack-|observability|security-|database-|schema-|performance-|testing-|debug-|source-driven|doubt-driven|test-driven|incremental|spec-driven|shipping|source-code|adversarial-reviewer|interview-me|ai-security|encryption|caching-|orm-|migration-|open-source|app-development|mobile-development|game-development|engineering|cmd-|grill-|karpathy|senior-|better-auth|auth-md|auth-patterns|cpp-pro|salesforce-developer|sql-database-assistant|stripe-integration-expert|stripe-payments|^supabase|prisma-workflow|typescript-patterns|shopify|wordpress|snowflake-development|spark-engineer|feature-flags-architect|tech-stack-evaluator|deployment-guide|payment-integration|media-processing|markdown-html-orchestrator|okf-open-knowledge-format|obsidian-vault|ms365-tenant-manager|jira-expert|confluence-expert)', 'Development & Backend'),
     (r'^(all-deploy|publish-website|docker|devops|terraform|kubernetes|cloud-architect|sre|monitoring|cloudflare|d1-|d1-drizzle|hono-|vite-flare|tanstack-start|cloudflare-api|github-release|git-workflow|git-commit|cicd|github-|git-|container|aws-|azure-|gcp-|cloud-|deploy-|infrastructure|incident-management|disaster-recovery|load-testing|incident|helm-chart-builder|runbook-generator|coolify-operator|^bunny$|pier-cloud|env-secrets-manager|secrets-vault-manager|^deploy$|netlify-deploy|render-deploy|vercel-deploy|python-appservice-deploy|teams-app-developer|agents-sdk|sandbox-sdk|durable-objects|^wrangler$|workers-best-practices|turnstile-spin|copilot-sdk|debugview|appinsights-instrumentation|applicationinsights-web-ts|aspnet-core|winui-app|airunway-aks-setup|install-atk)', 'DevOps & Cloud'),
@@ -354,7 +392,7 @@ for s in sorted_skills:
     cat = categorize(s['name'])
     categorized.setdefault(cat, []).append(s)
 
-cat_order = ['Marketing & Growth', 'Video & Animation', 'Design & UX', 'Development & Backend',
+cat_order = ['Marketing & Growth', 'Interactive Explainers', 'Creative 3D & Blender', 'Video & Animation', 'Design & UX', 'Development & Backend',
              'Testing & QA', 'Engineering Practices', 'DevOps & Cloud', 'AI & Agents',
              'Integrations & Automation', 'SEO & Content', 'Sales & Comms', 'Project Management',
              'Writing & Content', 'Business & Strategy', 'Compliance & Legal',

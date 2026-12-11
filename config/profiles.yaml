@@ -211,3 +211,111 @@ profiles:
       schema: required
       evidence: required_for_external_claims
       human_approval_for_side_effects: true
+
+  creative-3d:
+    description: Use Blender or other 3D workflows only when the deliverable requires them, with bounded renders and asset QA.
+    objectives:
+      quality: high
+      latency: medium
+      cost: medium
+    budget:
+      max_input_tokens: 12000
+      max_output_tokens: 2800
+      max_total_tokens: 14800
+      max_tool_calls: 6
+      max_retries: 2
+    routing:
+      preferred_tier: standard
+      max_candidates: 5
+      allow_fallback: true
+      required_capabilities: [file_io, structured_output]
+    context:
+      prune_irrelevant: true
+      preserve_sections: [requirements, constraints, evidence, decisions, asset_contract]
+      max_reference_topics: 5
+    quality_gates:
+      schema: required
+      evidence: required_for_artifact_claims
+      asset_qa: required
+      human_approval_for_side_effects: true
+
+  interactive-explainer:
+    description: Build deterministic interactive explanations with accessibility, fallback, and model/render consistency gates.
+    objectives:
+      quality: high
+      latency: medium
+      cost: medium
+    budget:
+      max_input_tokens: 10000
+      max_output_tokens: 2600
+      max_total_tokens: 12600
+      max_tool_calls: 5
+      max_retries: 2
+    routing:
+      preferred_tier: standard
+      max_candidates: 4
+      allow_fallback: true
+    context:
+      prune_irrelevant: true
+      preserve_sections: [requirements, constraints, evidence, decisions, accessibility]
+      max_reference_topics: 4
+    quality_gates:
+      schema: required
+      evidence: required_for_external_claims
+      accessibility: required
+      regression_check: when_baseline_exists
+      human_approval_for_side_effects: true
+
+  remotion-strict:
+    description: Route Remotion by detected package and lockfile versions; block unknown or mixed compatibility before installation.
+    objectives:
+      quality: high
+      latency: medium
+      cost: medium
+    budget:
+      max_input_tokens: 9000
+      max_output_tokens: 2200
+      max_total_tokens: 11200
+      max_tool_calls: 4
+      max_retries: 1
+    routing:
+      preferred_tier: standard
+      max_candidates: 3
+      allow_fallback: false
+      require_capability_match: true
+    context:
+      prune_irrelevant: true
+      preserve_sections: [requirements, constraints, evidence, decisions, versions]
+      max_reference_topics: 3
+    quality_gates:
+      schema: required
+      evidence: required_for_external_claims
+      compatibility: required
+      human_approval_for_side_effects: true
+
+  marketing-audit:
+    description: Versioned marketing guidance with provenance, freshness, aliases, evidence, and redacted execution traces.
+    objectives:
+      quality: high
+      latency: medium
+      cost: low
+    budget:
+      max_input_tokens: 8000
+      max_output_tokens: 2200
+      max_total_tokens: 10200
+      max_tool_calls: 4
+      max_retries: 1
+    routing:
+      preferred_tier: standard
+      max_candidates: 3
+      allow_fallback: true
+    context:
+      prune_irrelevant: true
+      preserve_sections: [requirements, constraints, evidence, decisions, brand_context]
+      max_reference_topics: 3
+    quality_gates:
+      schema: required
+      evidence: required_for_external_claims
+      guide_provenance: required
+      redaction: required
+      human_approval_for_side_effects: true

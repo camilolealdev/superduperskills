@@ -1,0 +1,32 @@
+schema_version: "1.0"
+kind: marketing_guide_registry
+source_policy: metadata-only
+records:
+  product-marketing-context:
+    title: Product marketing context
+    skill_routes: [product-marketing, marketing-context, marketing-ops]
+    source_url: https://github.com/coreyhaines31/marketingskills
+    license: verify-upstream
+    integration_methods: [manual]
+    read_only_check: true
+    last_verified: "2026-12-11"
+    status: current
+  ga4-conversion-tracking:
+    title: GA4 conversion tracking
+    skill_routes: [analytics, attribution, conversion-tracking]
+    source_url: https://github.com/coreyhaines31/marketingskills
+    license: verify-upstream
+    integration_methods: [api, mcp, manual]
+    read_only_check: true
+    last_verified: "2026-12-11"
+    status: needs-verification
+  brand-voice:
+    title: Brand voice and claims guide
+    skill_routes: [copywriting, content-production, brand-guidelines]
+    source_url: https://github.com/coreyhaines31/marketingskills
+    license: verify-upstream
+    integration_methods: [manual]
+    read_only_check: true
+    last_verified: "2026-12-11"
+    status: needs-verification
+

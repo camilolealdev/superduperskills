@@ -50,7 +50,7 @@
 
 ### 🇬🇧 English
 
-**SuperDuperSkills** is a **universal, multi-CLI AI-agent skills ecosystem**. It bundles thousands of professionally maintained agent skills — reusable, self-contained instruction packages (`SKILL.md`) — from 30+ verified open-source libraries, **deduplicates them**, organizes them into **26 catalog categories**, and installs them natively into whichever AI coding tool you use.
+**SuperDuperSkills** is a **universal, multi-CLI AI-agent skills ecosystem**. It bundles thousands of professionally maintained agent skills — reusable, self-contained instruction packages (`SKILL.md`) — from 30+ verified open-source libraries, **deduplicates them**, organizes them into **28 catalog categories**, and installs them natively into whichever AI coding tool you use.
 
 It also ships an **Interactive Project Qualification Engine**: before any code is generated, an orchestrator inspects your repository (or interviews you) to qualify which skills actually apply to your project, so agents load only what they need — saving tokens and avoiding prompt bloat.
 
@@ -239,7 +239,7 @@ It appears in the banner (terminals ≥ 101 columns), every command header, spin
 
 | Command · Comando | 🇬🇧 Purpose | 🇪🇸 Propósito |
 |---|---|---|
-| `browse [category]` | 📚 Browse **all** skills by category (26 catalog categories, paging, `--search`, `--json`); `sds` → `v` for the interactive browser | 📚 Explora **todas** las skills por categoría (26 categorías del catálogo, paginado, `--search`, `--json`); `sds` → `v` para el explorador interactivo |
+| `browse [category]` | 📚 Browse **all** skills by category (28 catalog categories, paging, `--search`, `--json`); `sds` → `v` for the interactive browser | 📚 Explora **todas** las skills por categoría (28 categorías del catálogo, paginado, `--search`, `--json`); `sds` → `v` para el explorador interactivo |
 | `find [query]` | 🔎 Discover skills by category, agent, provider, or description (`--json`) | 🔎 Descubre skills por categoría, agente, proveedor o descripción (`--json`) |
 | `add <skill>` | 📦 Install a bundled skill to an agent target with a SHA-256 lock (`--agent`, `--dry-run`) | 📦 Instala una skill incluida en un agente con lock SHA-256 (`--agent`, `--dry-run`) |
 | `use <skill>` | ▶ Print a local skill as a ready-to-use prompt without installing it | ▶ Imprime una skill local como prompt listo para usar sin instalarla |
@@ -327,7 +327,7 @@ El **Orquestador de Agentes** evalúa la estructura de tu proyecto y realiza una
 
 ### 🎨 Skill Categories · Categorías (EN + ES)
 
-SuperDuperSkills organizes its **26 catalog categories** (see `docs/assets/categories-infographic.jpg`) into five fundamental groups:
+SuperDuperSkills organizes its **28 catalog categories** (see `docs/assets/categories-infographic.jpg`) into five fundamental groups. The new specialist directories are **Creative 3D & Blender** and **Interactive Explainers**, both loaded on demand to protect token budgets:
 
 1. **Core Suite** — token-compression, YAGNI architecture, persistent memory, interactive architecture diagrams, autonomous dynamic pentesting (`usestrix/strix`).
 2. **Design & UI Craft (Anti-Slop)** — Emil Kowalski's design engineering (11 skills), Impeccable (23 commands), Taste framework, Apple HIG.

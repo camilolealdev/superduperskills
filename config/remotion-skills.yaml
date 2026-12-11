@@ -1,0 +1,33 @@
+schema_version: "1.0"
+kind: remotion_skill_registry
+source:
+  repository: https://github.com/remotion-dev/remotion
+  path: packages/skills
+  observed_ref: main
+  source_policy: metadata-only
+  copied_content: false
+official_skills:
+  - remotion-best-practices
+  - remotion-create
+  - remotion-markup
+  - remotion-studio
+  - remotion-render
+  - remotion-maps
+  - remotion-elements
+  - remotion-captions
+  - remotion-saas
+  - remotion-interactivity
+  - remotion-docs
+  - remotion-license
+  - remotion-upgrade
+  - remotion-multimedia
+local_extensions:
+  - remotion-to-hyperframes
+  - remotion-video-creation
+install:
+  preferred: remotion-cli
+  fallback: skills-cli
+  offline: bundled
+  agents: [codex, claude-code, opencode, cursor, gemini-cli]
+  policies: [strict, balanced, fast, offline]
+

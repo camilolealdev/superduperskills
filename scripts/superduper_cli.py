@@ -370,6 +370,46 @@ MANDATORY_CORE_SUITE = [
 # 5. SPECIALIZED CATEGORIES & HIGH-VALUE SKILL MAPPINGS
 # =============================================================================
 CATEGORY_REGISTRY = {
+    "CREATIVE_3D": {
+        "title": "Creative 3D & Blender (DCC, Assets, Render, QA)",
+        "icon": "🧊",
+        "skills": [
+            ("blender-skills", "Router de 28 lanes Blender para producción 3D, multi-agente y QA"),
+            ("blender-cli", "Ejecución Blender reproducible, headless y cross-platform"),
+            ("blender-qa", "Gate general de escenas, scripts, renders y artefactos Blender"),
+            ("blender-scene-setup", "Unidades, colecciones, nombres, orígenes y rutas deterministas"),
+            ("blender-modeling", "Modelado limpio, modifiers, bevels, booleans y normales"),
+            ("blender-sculpt-retopology", "Sculpt, remesh, multires y topología para deformación"),
+            ("blender-uv-materials", "UV, texel density, PBR, shaders y texture sets"),
+            ("blender-texture-baking", "Baking reproducible de normal, AO, curvature y ORM"),
+            ("blender-geometry-nodes", "Sistemas procedurales deterministas con Geometry Nodes"),
+            ("blender-character-animation", "Rigging, weights, shape keys, mocap y animación"),
+            ("blender-clothing-hair", "Cloth, ropa, pelo, grooming y caches"),
+            ("blender-lookdev-render", "Lookdev, iluminación, cámaras, Cycles, Eevee y toon"),
+            ("blender-environment-simulation", "Entornos, terreno, FX, fluidos y simulaciones acotadas"),
+            ("blender-export-optimization", "glTF, FBX, USD, LOD, budgets y handoff a engines"),
+            ("blender-asset-qa", "QA geométrico, UV, materiales, transforms y export"),
+            ("blender-pipeline", "Batch jobs, conversiones, render farm y artefactos"),
+            ("blender-addon-development", "Add-ons, extensiones, bpy, registro y version gates"),
+            ("blender-workflow-recipes", "Recetas end-to-end para prop, producto, personaje y entorno")
+        ]
+    },
+    "INTERACTIVE_EXPLAINERS": {
+        "title": "Visualización Interactiva & Modelos Explicativos",
+        "icon": "🧩",
+        "skills": [
+            ("anatomy-visualization", "Figuras anatómicas educativas interactivas con fallback y accesibilidad"),
+            ("anatomy-explainer", "Secuencias didácticas de anatomía con relaciones y citas"),
+            ("interactive-explainer", "Router de modelo, render, interacción, accesibilidad y export"),
+            ("visual-mechanism-planner", "Especificación causal, estados, unidades y verificación"),
+            ("interactive-model-builder", "Modelo determinista que sincroniza visual, texto y readout"),
+            ("svg-explainer-craft", "Explicadores SVG/HTML semánticos y responsive"),
+            ("webgl-explainer-layer", "Capa 3D opcional con detección, límites y fallback"),
+            ("interaction-accessibility-contract", "Teclado, foco, reduced motion y lector de pantalla"),
+            ("visual-explainer-audit", "Auditoría de consistencia, responsive, determinismo y a11y"),
+            ("printable-explainer-export", "Exportación imprimible sin depender de hover o WebGL")
+        ]
+    },
     "DESIGN_UI": {
         "title": "Diseño & UI Craft (Anti-Slop / Motion / Design Systems)",
         "icon": "🎨",
@@ -552,7 +592,10 @@ CATEGORY_REGISTRY = {
             ("brand-voice-enforcement", "Consistencia de voz de marca"),
             ("launch-experiment", "Diseño y medición de lanzamientos y campañas de producto"),
             ("competitor-signal-audit", "Comparación de competidores con señales públicas normalizadas"),
-            ("marketplace-readiness", "Preparación de skills y herramientas para marketplaces")
+            ("marketplace-readiness", "Preparación de skills y herramientas para marketplaces"),
+            ("marketing-guide-registry", "Registro versionado de guías, fuentes, licencia y caducidad"),
+            ("marketing-skill-versioning", "Versionado, drift, changelog y rollback de skills de marketing"),
+            ("marketing-skill-traceability", "Trazabilidad de skill, guías, evidencia, proveedor y resultado")
         ]
     },
     "SEO_CONTENT": {
@@ -699,6 +742,10 @@ CATEGORY_REGISTRY = {
             ("remotion-best-practices", "Router for all Remotion skills"),
             ("remotion-create", "Create a new Remotion video"),
             ("remotion-render", "Export a Remotion video"),
+            ("remotion-version-router", "Router local version-aware para Remotion y sus paquetes"),
+            ("remotion-skill-sync", "Plan de instalación, lock, hash y drift de skills Remotion"),
+            ("remotion-elements", "Bridge para Elements y componentes reutilizables Remotion"),
+            ("remotion-license", "Organización de evidencia sobre licencias y assets Remotion"),
             ("motion-design", "Applies motion design principles to create emotionally-driven, technically sou…"),
             ("gsap-core", "Official GSAP skill for the core API — gsap.to(), from(), fromTo(), easing, du…"),
             ("gsap-timeline", "Official GSAP skill for timelines — gsap.timeline(), position parameter, nesti…"),
@@ -1332,6 +1379,8 @@ CATEGORY_RULES = [
     ("PERFORMANCE_OBSERVABILITY", r"observab|opentelemetry|otel|telemetry|core web vitals|web-perf|tracing|monitoring|latency|profil"),
     ("DATA_ANALYTICS", r"analytics|data scien|data engineer|pandas|dbt|dashboard|statistic|data valid|data visual|data explor|csv"),
     ("SECURITY_OWASP", r"secur|owasp|pentest|vulnerab|threat model|csrf|xss|secret scan|malware|exploit"),
+    ("CREATIVE_3D", r"blender|\bbpy\b|\.blend|geometry nodes|rigify|cycles|eevee|gltf|\bfbx\b|\busd\b|retopolog|sculpt|texture baking|asset qa"),
+    ("INTERACTIVE_EXPLAINERS", r"interactive explainer|visual mechanism|anatomy visualization|anatomy explainer|interactive model|svg explainer|webgl explainer|printable explainer|visual explainer audit"),
     ("VIDEO_ANIMATION", r"video|remotion|hyperframes|animat|motion|gsap|lottie|three\.?js|webgl|shader|\b3d\b"),
     ("MOBILE_DESKTOP", r"\bmobile\b|\bios\b|android|swift|kotlin|flutter|react native|expo|electron|desktop|wpf|winui"),
     ("DESIGN_UI", r"react|vue|angular|svelte|next\.?js|astro|design|\bui\b|\bux\b|css|tailwind|frontend|figma|typograph|brand|accessib|a11y|landing page"),

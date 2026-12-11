@@ -26,6 +26,23 @@ RUNTIME_SKILLS = (
     "evidence-grounding-gate", "multilingual-equivalence", "cost-quality-benchmark",
     "trace-replay-regression",
 )
+SPECIALIST_SKILL_PACKAGES = tuple(
+    f"skills/{name}"
+    for name in (
+        "anatomy-explainer", "anatomy-visualization",
+        "blender-addon-development", "blender-asset-qa", "blender-character-animation",
+        "blender-cli", "blender-clothing-hair", "blender-environment-simulation",
+        "blender-export-optimization", "blender-geometry-nodes", "blender-lookdev-render",
+        "blender-modeling", "blender-pipeline", "blender-qa", "blender-scene-setup",
+        "blender-sculpt-retopology", "blender-skills", "blender-texture-baking",
+        "blender-uv-materials", "blender-workflow-recipes",
+        "interaction-accessibility-contract", "interactive-explainer", "interactive-model-builder",
+        "printable-explainer-export", "svg-explainer-craft", "visual-explainer-audit",
+        "visual-mechanism-planner", "webgl-explainer-layer",
+        "remotion-version-router", "remotion-skill-sync", "remotion-elements", "remotion-license",
+        "marketing-guide-registry", "marketing-skill-versioning", "marketing-skill-traceability",
+    )
+)
 
 
 def _check(name: str, ok: bool, detail: str) -> Dict[str, Any]:
@@ -54,6 +71,22 @@ def _iter_required(root: Path) -> Iterable[Path]:
         root / "docs" / "skills-catalog.json",
         root / "skills-catalog.metadata.json",
         root / "docs" / "skills-catalog.metadata.json",
+        root / "config" / "remotion-skills.yaml",
+        root / "config" / "marketing-skill-sources.yaml",
+        root / "config" / "marketing-skill-aliases.yaml",
+        root / "config" / "marketing-guide-registry.yaml",
+        root / "schemas" / "remotion-skills.schema.json",
+        root / "schemas" / "marketing-skill-source.schema.json",
+        root / "schemas" / "marketing-guide-record.schema.json",
+        root / "schemas" / "marketing-skill-trace.schema.json",
+        root / "scripts" / "remotion_router.py",
+        root / "scripts" / "marketing_version_check.py",
+        root / "scripts" / "marketing_registry_audit.py",
+        root / "scripts" / "marketing_trace.py",
+        root / "docs" / "CREATIVE-3D-COVERAGE.md",
+        root / "docs" / "INTERACTIVE-EXPLAINERS.md",
+        root / "docs" / "REMOTION-ROUTER.md",
+        root / "docs" / "MARKETING-SKILL-VERSIONING.md",
     )
 
 
@@ -81,6 +114,7 @@ def run_audit(root: Path, expected_version: Optional[str] = None) -> Dict[str, A
     checks.append(_check("runtime-config-packaged", "config" in package_files, "package.json files includes config"))
     checks.append(_check("runtime-scripts-packaged", "scripts" in package_files, "package.json files includes scripts"))
     checks.append(_check("catalog-metadata-packaged", "skills-catalog.metadata.json" in package_files, "package.json files includes catalog metadata"))
+    checks.append(_check("specialist-skills-packaged", all(item in package_files for item in SPECIALIST_SKILL_PACKAGES), "selected Blender, explainer, Remotion and marketing bridges are npm-packaged"))
     checks.append(_check("test-command", package.get("scripts", {}).get("test") == 'python -m unittest discover -s tests -p "test_*.py"', "npm test invokes unittest discovery"))
 
     active = manifest.get("active", manifest.get("active_skills", []))
@@ -98,6 +132,20 @@ def run_audit(root: Path, expected_version: Optional[str] = None) -> Dict[str, A
         if not (text.startswith("---") and re.search(r"(?m)^name:\s*", text) and re.search(r"(?m)^description:\s*", text)):
             malformed_runtime_skills.append(name)
     checks.append(_check("runtime-skill-contract", not malformed_runtime_skills, f"malformed={malformed_runtime_skills}"))
+
+    bridge_names = [
+        "blender-skills", "blender-cli", "blender-qa", "blender-asset-qa", "blender-pipeline",
+        "anatomy-visualization", "interactive-explainer", "interactive-model-builder", "visual-explainer-audit",
+        "remotion-version-router", "remotion-skill-sync", "remotion-elements", "remotion-license",
+        "marketing-guide-registry", "marketing-skill-versioning", "marketing-skill-traceability",
+    ]
+    malformed_bridges = [name for name in bridge_names if not (root / "skills" / name / "SKILL.md").is_file()]
+    checks.append(_check("portal-bridge-contract", not malformed_bridges, f"missing={malformed_bridges}"))
+    catalog = _load_json(root / "skills-catalog.json")
+    expected_categories = {"CREATIVE_3D", "INTERACTIVE_EXPLAINERS"}
+    present_categories = {value[0] for value in catalog.values() if isinstance(value, list) and value}
+    checks.append(_check("portal-categories", expected_categories.issubset(present_categories), f"present={sorted(expected_categories & present_categories)}"))
+    checks.append(_check("marketing-guide-secrets", all(SECRET_PATTERN.search((root / name).read_text(encoding="utf-8")) is None for name in ("config/marketing-skill-sources.yaml", "config/marketing-skill-aliases.yaml", "config/marketing-guide-registry.yaml")), "marketing metadata contains no credentials"))
 
     providers = (root / "config" / "providers.yaml").read_text(encoding="utf-8")
     checks.append(_check("no-literal-provider-secret", SECRET_PATTERN.search(providers) is None, "providers.yaml contains references, not credentials"))
