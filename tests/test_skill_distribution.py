@@ -60,6 +60,26 @@ class SkillDistributionTests(unittest.TestCase):
         checked = cli.SkillDistribution.check()
         self.assertEqual(checked["status"], "PASSED")
 
+    def test_existing_modified_install_is_not_silently_relocked(self):
+        cli.SkillDistribution.add("demo-skill", ["codex"])
+        installed = self.agents / "skills" / "demo-skill" / "SKILL.md"
+        installed.write_text("local edits", encoding="utf-8")
+        result = cli.SkillDistribution.add("demo-skill", ["codex"])
+        self.assertEqual(result["status"], "CONFLICT")
+        self.assertEqual(installed.read_text(), "local edits")
+        self.assertEqual(cli.SkillDistribution.check()["status"], "DRIFT")
+        self.assertEqual(cli.SkillDistribution.add("demo-skill", ["codex"], force=True)["status"], "ADDED")
+        self.assertEqual(cli.SkillDistribution.check()["status"], "PASSED")
+
+    def test_add_preserves_previously_tracked_targets_and_rejects_traversal(self):
+        cli.AGENT_TARGET_ROOTS["cursor"] = str(self.workspace / ".cursor" / "skills")
+        cli.SkillDistribution.add("demo-skill", ["codex"])
+        cli.SkillDistribution.add("demo-skill", ["cursor"])
+        entry = cli.SkillDistribution._load_lock()["skills"]["demo-skill"]
+        self.assertEqual(set(entry["agents"]), {"codex", "cursor"})
+        self.assertEqual(len(entry["paths"]), 2)
+        self.assertEqual(cli.SkillDistribution.use("../skills/demo-skill")["status"], "UNAVAILABLE")
+
 
 if __name__ == "__main__":
     unittest.main()

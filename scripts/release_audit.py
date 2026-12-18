@@ -92,6 +92,9 @@ def _iter_required(root: Path) -> Iterable[Path]:
 
 def run_audit(root: Path, expected_version: Optional[str] = None) -> Dict[str, Any]:
     root = root.resolve()
+    missing_required = [_check("required-files", False, str(path.relative_to(root))) for path in _iter_required(root) if not path.is_file()]
+    if missing_required:
+        return {"status": "BLOCKED", "version": expected_version or "unknown", "checks": missing_required, "failed": missing_required}
     package = _load_json(root / "package.json")
     lock = _load_json(root / "package-lock.json")
     manifest = _load_json(root / ".agents" / "ACTIVE-SKILLS.json")
@@ -111,6 +114,7 @@ def run_audit(root: Path, expected_version: Optional[str] = None) -> Dict[str, A
     checks.append(_check("version-coherence", all(f'"{version}"' in text or f"'{version}'" in text for text in (cli_text, node_text, active_text)), f"runtime files contain {version}"))
 
     package_files = set(package.get("files", []))
+    checks.append(_check("runtime-skills-packaged", all(f"skills/{name}" in package_files for name in RUNTIME_SKILLS), "runtime skill artifacts are npm-packaged"))
     checks.append(_check("runtime-config-packaged", "config" in package_files, "package.json files includes config"))
     checks.append(_check("runtime-scripts-packaged", "scripts" in package_files, "package.json files includes scripts"))
     checks.append(_check("catalog-metadata-packaged", "skills-catalog.metadata.json" in package_files, "package.json files includes catalog metadata"))

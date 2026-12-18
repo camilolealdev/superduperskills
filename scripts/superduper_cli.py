@@ -1802,6 +1802,12 @@ class SkillDistribution:
         if not selected:
             return {"status": "INVALID_TARGET", "skill": name, "error": f"Choose one of: {', '.join(SUPPORTED_AGENT_TARGETS)}"}
         destinations = []
+        source_hash = SkillDistribution._hash_path(source)
+        if not force:
+            for agent in selected:
+                destination = os.path.join(AGENT_TARGET_ROOTS[agent], name)
+                if os.path.exists(destination) and (not os.path.isdir(destination) or SkillDistribution._hash_path(destination) != source_hash):
+                    return {"status": "CONFLICT", "skill": name, "error": "Existing skill differs from the bundled artifact; inspect it before using --force."}
         for agent in selected:
             destination = os.path.join(AGENT_TARGET_ROOTS[agent], name)
             destinations.append({"agent": agent, "path": os.path.relpath(destination, WORKSPACE_DIR)})
@@ -1824,18 +1830,23 @@ class SkillDistribution:
             lock.setdefault("version", 1)
             lock.setdefault("source", "superduperskills")
             lock.setdefault("skills", {})
+            previous = lock["skills"].get(name, {})
+            previous_agents = previous.get("agents", [])
+            previous_paths = previous.get("paths", [])
             lock["skills"][name] = {
                 "source": "bundled",
                 "sourceType": "local",
-                "computedHash": SkillDistribution._hash_path(source),
-                "agents": selected,
-                "paths": [item["path"] for item in destinations],
+                "computedHash": source_hash,
+                "agents": list(dict.fromkeys(previous_agents + selected)),
+                "paths": list(dict.fromkeys(previous_paths + [item["path"] for item in destinations])),
             }
             SkillDistribution._save_lock(lock)
         return {"status": "DRY_RUN" if dry_run else "ADDED", "skill": name, "source": source, "targets": destinations, "lock": os.path.relpath(SKILLS_LOCK, WORKSPACE_DIR)}
 
     @staticmethod
     def use(name: str, raw: bool = False) -> Dict[str, Any]:
+        if not name or name in {".", ".."} or "/" in name or "\\" in name or os.path.isabs(name):
+            return {"status": "UNAVAILABLE", "skill": name, "error": "Invalid skill name."}
         source = os.path.join(SKILLS_DIR, name, "SKILL.md")
         if not os.path.isfile(source):
             return {"status": "UNAVAILABLE", "skill": name, "error": "Skill is not available in the local vault."}
@@ -4411,6 +4422,8 @@ def main():
                 print(f"  {result['error']}")
             for target in result.get("targets", []):
                 print(f"  → {target['agent']}: {target['path']}")
+        if result["status"] not in {"ADDED", "DRY_RUN"}:
+            return 1
 
     elif args.command == "use":
         result = SkillDistribution.use(args.skill_name, args.raw)
@@ -4420,6 +4433,8 @@ def main():
             print(f"\n  {result['status']}: {result['error']}\n")
         else:
             print(result["prompt"])
+        if result["status"] != "READY":
+            return 1
 
     elif args.command == "check":
         result = SkillDistribution.check()
@@ -4429,6 +4444,8 @@ def main():
             print(f"\n  {result['status']}: {len(result['skills'])} locked skill(s)")
             for item in result["skills"]:
                 print(f"  {item['status']:>8}  {item['name']}")
+        if result["status"] != "PASSED":
+            return 1
 
     elif args.command == "budget":
         if args.json:
@@ -4672,5 +4689,5 @@ def main():
         run_completions(args.completions_action, args.shell)
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
 

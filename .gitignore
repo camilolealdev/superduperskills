@@ -5,6 +5,9 @@
 !skills-inventory.md
 !skills-lock.json
 !skills-catalog.json
+!skills-catalog.metadata.json
+!schemas/
+!schemas/**
 !SKILLS-INDEX.md
 !IMPROVEMENTS.md
 !README.md

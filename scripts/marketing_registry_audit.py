@@ -16,16 +16,59 @@ REQUIRED = ("title:", "skill_routes:", "source_url:", "license:", "integration_m
 
 def audit(path: Path = REGISTRY) -> Dict[str, Any]:
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
-    missing = [marker for marker in REQUIRED if marker not in text]
-    secrets = sorted(set(re.findall(r"(?:sk-[A-Za-z0-9]{12,}|AKIA[A-Z0-9]{12,}|xox[baprs]-[A-Za-z0-9-]+)", text)))
-    dates = re.findall(r"last_verified:\s*[\"']?(\d{4}-\d{2}-\d{2})", text)
+    # The checked-in registry uses a restricted YAML layout: two-space record
+    # IDs and four-space scalar/list fields. Reject incomplete or duplicate
+    # records instead of treating a marker anywhere in the document as proof.
+    records: Dict[str, Dict[str, str]] = {}
+    duplicate = []
+    current = None
+    inside = False
+    for line in text.splitlines():
+        if line == "records:":
+            inside = True
+            continue
+        if not inside or not line.strip() or line.lstrip().startswith("#"):
+            continue
+        record = re.fullmatch(r"  ([a-z0-9][a-z0-9-]*):\s*", line)
+        field = re.fullmatch(r"    ([a-z_]+):\s*(.+)", line)
+        if record:
+            current = record.group(1)
+            if current in records:
+                duplicate.append(current)
+            records.setdefault(current, {})
+        elif field and current:
+            name, value = field.groups()
+            if name in records[current]:
+                duplicate.append(f"{current}.{name}")
+            records[current][name] = value.strip().strip("\"'")
+    required = [marker.rstrip(":") for marker in REQUIRED] + ["read_only_check"]
+    missing = [f"{name}.{field}" for name, fields in records.items()
+               for field in required if not fields.get(field)]
     invalid_dates = []
-    for value in dates:
+    invalid_fields = []
+    for name, fields in records.items():
+        value = fields.get("last_verified", "")
         try:
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+                raise ValueError("invalid date")
             dt.date.fromisoformat(value)
         except ValueError:
-            invalid_dates.append(value)
-    return {"status": "PASSED" if path.is_file() and not missing and not secrets and not invalid_dates else "FAILED", "file": str(path), "missing": missing, "secret_like_values": secrets, "invalid_dates": invalid_dates, "records": len(re.findall(r"^  [a-z0-9][a-z0-9-]+:\s*$", text, re.MULTILINE))}
+            invalid_dates.append(name)
+        if not fields.get("source_url", "").startswith("https://"):
+            invalid_fields.append(f"{name}.source_url")
+        if fields.get("status") not in {"current", "needs-verification", "stale", "blocked", "deprecated"}:
+            invalid_fields.append(f"{name}.status")
+        if fields.get("read_only_check") != "true":
+            invalid_fields.append(f"{name}.read_only_check")
+        for field in ("skill_routes", "integration_methods"):
+            if not re.fullmatch(r"\[\s*[^\]\s][^\]]*\]", fields.get(field, "")):
+                invalid_fields.append(f"{name}.{field}")
+    # Never echo a credential into CI or JSON output.
+    secrets = re.findall(r"(?:sk-[A-Za-z0-9_-]{12,}|AKIA[A-Z0-9]{12,}|xox[baprs]-[A-Za-z0-9-]+|Bearer\s+[A-Za-z0-9._-]+)", text, re.I)
+    return {"status": "PASSED" if records and not any((missing, secrets, invalid_dates, invalid_fields, duplicate)) else "FAILED",
+            "file": str(path), "missing": missing, "secret_like_values": ["[REDACTED]"] * len(secrets),
+            "invalid_dates": invalid_dates, "invalid_fields": invalid_fields, "duplicates": duplicate, "records": len(records)}
+
 
 
 def main(argv: Optional[List[str]] = None) -> int:

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "title",
+    "skill_routes",
+    "source_url",
+    "license",
+    "integration_methods",
+    "read_only_check",
+    "last_verified",
+    "status"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_routes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1
+    },
+    "integration_methods": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "api",
+          "mcp",
+          "manual"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "read_only_check": {
+      "const": true
+    },
+    "last_verified": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "enum": [
+        "current",
+        "needs-verification",
+        "stale",
+        "blocked",
+        "deprecated"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

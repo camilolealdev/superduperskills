@@ -10,7 +10,7 @@ records:
     integration_methods: [manual]
     read_only_check: true
     last_verified: "2026-12-11"
-    status: current
+    status: needs-verification
   ga4-conversion-tracking:
     title: GA4 conversion tracking
     skill_routes: [analytics, attribution, conversion-tracking]

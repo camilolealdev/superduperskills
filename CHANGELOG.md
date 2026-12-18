@@ -4,6 +4,14 @@ All notable changes to SuperDuperSkills are documented here.
 
 ## [6.1.0] — 2026-12-08
 
+### Fixed (2026-12-17)
+
+- Restored the missing root metadata catalog and four JSON schemas; repaired CRLF-derived SHA-256 values against the canonical checkout without changing provenance/freshness timestamps.
+- Included runtime and Remotion skill artifacts in npm distribution; release audit reports missing artifacts instead of crashing.
+- Remotion routing checks word boundaries, exact resolved versions and registered skill names; local-only extensions remain offline.
+- Skill distribution retains multiple target locks and refuses to overwrite modified installations unless explicitly forced.
+- Marketing registry validation checks individual records without leaking suspected credentials; receipt IDs no longer collide for same-second executions.
+
 ### Added
 
 - Portal gap closure for Blender/3D workflows, interactive explainers/anatomy visualization, Remotion routing and marketing-skill governance. The additions are local original bridges with provenance and licensing metadata; upstream content is not copied.

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
+import uuid
 import json
 import re
 from datetime import datetime, timezone
@@ -25,7 +25,7 @@ def redact(value: Any) -> Any:
 
 def receipt(skill: str, version: str, agent: str, provider: Optional[str] = None) -> Dict[str, Any]:
     started = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
-    run_id = "mkt-" + hashlib.sha256((started + skill + agent).encode()).hexdigest()[:12]
+    run_id = "mkt-" + uuid.uuid4().hex
     return redact({"run_id": run_id, "started_at": started, "agent": agent, "provider": provider, "model": None, "skill": {"name": skill, "local_version": version, "source_commit": None, "artifact_sha256": None}, "guides_loaded": [], "references_loaded": [], "tools_used": [], "evidence": {"claims": []}, "assumptions": [], "quality_gate": {"status": "blocked", "checks": ["populate evidence before passing"]}, "redaction": {"secrets_removed": True}})
 
 

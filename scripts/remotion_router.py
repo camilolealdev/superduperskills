@@ -79,7 +79,7 @@ def inspect_project(project_root: Path) -> Dict[str, Any]:
     declared = {}
     for section in ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies"):
         for name, value in package.get(section, {}).items():
-            if name in PACKAGE_KEYS:
+            if name == "remotion" or name.startswith("@remotion/"):
                 declared[name] = str(value)
     lock = next((name for name in ("package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb") if (project_root / name).is_file()), None)
     resolved = {}
@@ -88,16 +88,21 @@ def inspect_project(project_root: Path) -> Dict[str, Any]:
         try:
             data = json.loads((project_root / lock).read_text(encoding="utf-8"))
             for key, value in data.get("packages", {}).items():
-                name = key.rsplit("node_modules/", 1)[-1]
-                if name in PACKAGE_KEYS and isinstance(value, dict) and value.get("version"):
+                name = key[len("node_modules/"):] if key.startswith("node_modules/") else ""
+                if (name == "remotion" or name.startswith("@remotion/")) and "/node_modules/" not in name and isinstance(value, dict) and value.get("version"):
                     resolved[name] = str(value["version"])
             lock_verified = bool(resolved)
         except (OSError, ValueError):
             pass
     packages = {name: _version(resolved.get(name) or declared.get(name)) for name in sorted(set(declared) | set(resolved))}
     versions = [v for v in packages.values() if v]
-    majors = { _major(v) for v in versions }
-    coherence = "consistent" if len(majors) <= 1 and (not declared or lock is None or lock_verified) else "mixed"
+    fully_resolved = bool(packages) and set(declared).issubset(resolved) and lock_verified
+    if fully_resolved:
+        coherence = "consistent" if len(set(versions)) == 1 and len(versions) == len(packages) else "mixed"
+    elif len({_major(v) for v in versions}) > 1:
+        coherence = "mixed"
+    else:
+        coherence = "unverified"
     return {
         "project_root": str(project_root),
         "has_remotion": "remotion" in packages or any(name.startswith("@remotion/") for name in packages),
@@ -117,8 +122,9 @@ def select(task: str, explicit_skill: Optional[str] = None) -> Dict[str, Any]:
     else:
         selected, reason = [], "no_remotion_signal"
         for keyword, signals in ROUTE_PRIORITY:
-            if any(signal in text for signal in signals):
-                reason = keyword
+            if any(re.search(r"(?<!\w)" + re.escape(signal) + r"(?!\w)", text) for signal in signals):
+                if not selected:
+                    reason = keyword
                 for route in ROUTES[keyword]:
                     if route not in selected:
                         selected.append(route)
@@ -126,7 +132,7 @@ def select(task: str, explicit_skill: Optional[str] = None) -> Dict[str, Any]:
             selected = ["remotion-create", "remotion-markup"]
             reason = "remotion_default"
     selected = [name for name in selected if name in OFFICIAL or name in LOCAL_EXTENSIONS]
-    if "hyperframes" in text and "remotion-to-hyperframes" not in selected:
+    if not explicit_skill and "hyperframes" in text and "remotion" in text and "remotion-to-hyperframes" not in selected:
         selected = ["remotion-to-hyperframes"]
     return {"status": "selected" if selected else "not_applicable", "selected": [{"name": name, "reason": reason} for name in selected], "estimated_context_tokens": 450 * len(selected)}
 
@@ -142,10 +148,14 @@ def compatibility(snapshot: Dict[str, Any], skill: str, profile: str = "balanced
 
 
 def install_plan(snapshot: Dict[str, Any], skill: str, agent: str, profile: str, offline: bool) -> Dict[str, Any]:
+    if skill not in OFFICIAL + LOCAL_EXTENSIONS:
+        return {"status": "blocked", "skill": skill, "reason": "skill_not_in_registry"}
     if agent not in {"codex", "claude-code", "opencode", "cursor", "gemini-cli"}:
         return {"status": "unsupported_target", "skill": skill, "target_agent": agent}
-    if offline or profile == "offline":
+    if offline or profile == "offline" or skill in LOCAL_EXTENSIONS:
         return {"status": "plan_ready" if (ROOT / "skills" / skill / "SKILL.md").is_file() else "blocked", "skill": skill, "strategy": "bundled", "commands": [], "network_required": False, "requires_confirmation": False}
+    if compatibility(snapshot, skill, profile)["status"] == "incompatible":
+        return {"status": "incompatible", "skill": skill, "commands": [], "network_required": False}
     if "@remotion/cli" in snapshot.get("packages", {}):
         command = f"npx remotion skills add {skill}"
         strategy = "remotion-cli"
@@ -157,7 +167,11 @@ def install_plan(snapshot: Dict[str, Any], skill: str, agent: str, profile: str,
 
 def drift(project_root: Path, skill: str, agent: str) -> Dict[str, Any]:
     target_map = {"codex": ".agents/skills", "claude-code": ".claude/skills", "opencode": ".config/opencode/skills", "cursor": ".cursor/skills", "gemini-cli": ".gemini/skills"}
-    path = project_root / target_map.get(agent, target_map["codex"]) / skill / "SKILL.md"
+    if skill not in OFFICIAL + LOCAL_EXTENSIONS:
+        return {"status": "blocked", "skill": skill, "reason": "skill_not_in_registry"}
+    if agent not in target_map:
+        return {"status": "unsupported_target", "skill": skill, "target_agent": agent}
+    path = project_root / target_map[agent] / skill / "SKILL.md"
     if not path.is_file():
         return {"status": "not_installed", "skill": skill, "path": str(path)}
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
